@@ -4,7 +4,7 @@
 
 > 鲲之大，不知其几千里也。——《庄子·逍遥游》
 
-[15 秒分镜提示词](prompt.txt) · [10 条生图提示词](runs/gpt-6.3-astra/image-prompts.txt)
+[在抖音观看成片 ↗](https://www.douyin.com/video/7718240599542943011) · [15 秒分镜提示词](prompt.txt) · [10 条生图提示词](runs/gpt-6.3-astra/image-prompts.txt)
 
 怎么在 4 秒里拍出鲲有多大？分镜里用鲸群做了参照。
 
@@ -17,5 +17,3 @@
 | 模型 | 成片规格 |
 | --- | --- |
 | [GPT-6.3 Astra（Ultra）· Codex](runs/gpt-6.3-astra/README.md) | 15 秒 · 3840 × 2160 · 24 帧/秒 |
-
-视频和原图暂未公开。

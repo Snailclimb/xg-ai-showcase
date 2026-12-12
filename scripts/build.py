@@ -108,6 +108,11 @@ def load_cases(resources, selected=None):
             r = parse_record(path, "model client date cover versions description")
             local(rd, "README.md")
             r["id"] = rd.name
+            if "douyin_url" in r:
+                url = r["douyin_url"]
+                require(isinstance(url, str) and re.fullmatch(
+                    r"https://(?:www\.douyin\.com/video/[0-9]+|v\.douyin\.com/[a-zA-Z0-9_-]+)/?", url
+                ), f"{path}: invalid douyin_url, use a Douyin video URL or share link")
             r["cover"] = resources.resolve(media, r["cover"])
             for v in r["versions"]:
                 require(v.get("name"), f"{path}: unnamed version")

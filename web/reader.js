@@ -94,11 +94,16 @@ function populatePlayer() {
   versions.replaceChildren();
   screenBox.replaceChildren();
   screenBox.className = "";
+  const douyin = get("douyin");
+  douyin.hidden = !run?.douyin_url;
+  if (douyin.hidden) douyin.removeAttribute("href");
+  else douyin.href = run.douyin_url;
   const available = run?.versions.filter(v => v.file) || [];
   if (!available.length) {
     screenBox.className = "question";
     screenBox.style.setProperty("--ratio", "2.1");
-    add(screenBox, "small", run ? "成片效果 · 文字版" : "画面设想");
+    const label = run?.douyin_url ? "短片 · " + scene.duration + " 秒" : "成片效果 · 文字版";
+    add(screenBox, "small", run ? label : "画面设想");
     add(screenBox, "blockquote", (scene.quote || scene.title).replace("，", "，\n"));
     get("focus").textContent = run?.description || scene.focus;
     return;

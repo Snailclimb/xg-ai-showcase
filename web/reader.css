@@ -32,6 +32,8 @@ video { width:100%; height:100%; display:block; object-fit:contain; background:#
 blockquote { font:600 clamp(24px,2.4vw,40px)/1.7 var(--song); letter-spacing:.08em; margin:10px 0; white-space:pre-line }
 .question small { font-size:15px; color:#515b55 }
 .tools { padding:17px 0; gap:14px; justify-content:space-between; flex-wrap:wrap; border-bottom:1px solid var(--rule) }
+#douyin { padding:7px 14px; border-radius:4px; color:white; background:var(--accent); font-size:14px; text-decoration:none; white-space:nowrap }
+#douyin:hover { background:#8c321f }
 #model { color:var(--sub); font-size:13px }
 #model select { padding:4px; border:1px solid var(--rule); max-width:100% }
 .switch { gap:3px; border-radius:6px; background:#ebeae3; padding:3px; max-width:100%; overflow-x:auto }
