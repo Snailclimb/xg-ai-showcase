@@ -1,6 +1,62 @@
-# 制作环境与媒体配置
+# 下载作品与运行工程
 
-Git 仓库收录提示词、作品说明、阅读页和构建脚本。成片可通过抖音链接观看。视频原文件、图片、声音、制作工程和打包产物单独存放，暂无公开下载地址。
+**看视频**　点首页的海报，在抖音观看。想保存原片或自己改代码，可以在作品下方选择已发布的附件。工程包里有单独的 README，建议先解压到新目录。
+
+**玩 3D**　直接打开[领航员号的两个版本](cases/interactive/navigator-station/README.md)。每个 HTML 都能独立运行，不需要先构建网站。
+
+| 作品 | 对应原片 | 工程与素材 |
+| --- | --- | --- |
+| 北冥有鱼，鲲化为鹏 | 3840 × 2160 · 15 秒 | 第二版 Metal 工程，另有 10 张 PNG 和生图提示词 |
+| 洞天石扉，訇然中开 | 2268 × 1080 · 15 秒 | 仙界优化版 Metal 工程，另有 7 张 PNG 和生图提示词 |
+| 领航员号国际空间站 | 1440 × 1920 · 47 秒 | GPT-6.2 Astra 和 GPT-6.3 Astra 两套独立工程 |
+
+以上是作品规格。原片、工程和图层分别发布，页面仅列出已开放的下载链接。下载 GitHub 自动生成的源码压缩包时，不会附带这些大文件。
+
+<a id="tianmu"></a>
+
+## 洞天石扉，訇然中开
+
+原工程用支持 Metal 的 Mac 和 Xcode 命令行工具编译，用 FFmpeg 导出。编译脚本从 `/opt/homebrew/opt/libpng` 加载 libpng。渲染程序读取已有的仙鹤动画序列，直接导出无需 Blender。主鹤的转身动作由 Blender 生成，共 96 帧。
+
+<a id="kunpeng"></a>
+
+## 北冥有鱼，鲲化为鹏
+
+Mac 上的 Metal 程序合成画面，C++ 程序合成鲸鸣、气泡声和音乐。成片右下角带有 JavaGuide 标识。
+
+<a id="navigator-station"></a>
+
+## 领航员号国际空间站
+
+解压对应版本的工程，打开 `dist-wall/index.html` 即可体验。需要改动场景时，使用 Node.js 22.12 或更高版本，在解压后的工程根目录执行 `npm install` 和 `npm run build:wall`。重新构建会更新工程中的 HTML。
+
+<a id="releases"></a>
+
+## 维护者如何准备附件
+
+[media.json](media.json) 按案例登记附件。`source` 是 `downloads/<案例标识>/` 下的文件名，`asset` 是 Release 标签和公开文件名。仅将核实过的文件加入清单，并把本地文件的 SHA-256 写入 [SHA256SUMS](SHA256SUMS)。
+
+| 标签 | 本地输出 | 内容 |
+| --- | --- | --- |
+| `films` | `dist/releases/films/` | 高清原片和空间站对比视频 |
+| `projects` | `dist/releases/projects/` | 可重新构建的工程 ZIP |
+| `assets` | `dist/releases/assets/` | 按生图提示词整理的 PNG 图层包 |
+
+在仓库根目录执行以下命令。脚本只写本地，每组附件同目录都有一份 `SHA256SUMS`。
+
+```sh
+python3 scripts/build.py --check --require-media
+python3 scripts/build.py --releases
+```
+
+发布前逐项核对素材来源、可分享范围和隐私信息。手动把相应文件和校验清单附到同名 GitHub Release，确认能下载后，在对应条目加入 `"published": true`。执行 `python3 scripts/build.py --sync-links` 更新首页和作品页，再重新构建阅读页。撤下附件时也要移除相应标记并重新同步。
+
+## 生成 Pages 和离线包
+
+- `python3 scripts/build.py --pages` 在 `dist/pages/` 生成站点。只复制阅读页、海报、提示词、离线展品和复用说明。本地 MP4、图层及工程包不会进入站点。
+- 发布站点时，按 [GitHub Pages 工作流说明](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)在仓库的 **Settings → Pages** 中选择 **GitHub Actions**，从 **Actions** 手动运行 [Publish showcase to GitHub Pages](.github/workflows/pages.yml)。确认页面可访问后，将站点根地址填入 `pages_url`，再运行 `--sync-links` 添加在线体验入口。
+- `python3 scripts/build.py --pack` 在 `dist/` 生成轻量包，含本地视频预览和两版 3D 展品。原片、工程和图层齐备时还会生成完整版。加 `--case navigator-station` 只打包空间站。
+- `python3 scripts/build.py --check` 校验本地链接、展品和已有媒体的摘要。没有大文件也能检查，需核对全套素材时加 `--require-media`。
 
 ## 阅读页如何找到素材
 
@@ -22,21 +78,3 @@ XG_MEDIA_BASE_URL=https://cdn.example.com/showcase python3 scripts/build.py
 ```
 
 示例域名仅演示配置格式。不要填写密钥、带签名参数的临时链接或私人凭据。构建脚本不上传内容，也不探测远程文件。对外提供地址前请检查每项公开内容，确认路径可访问。
-
-<a id="tianmu"></a>
-
-## 洞天石扉，訇然中开
-
-原工程用支持 Metal 的 Mac 和 Xcode 命令行工具编译，用 FFmpeg 导出。编译脚本从 `/opt/homebrew/opt/libpng` 加载 libpng。渲染程序读取已有的仙鹤动画序列，直接导出无需 Blender。主鹤的转身动作由 Blender 生成，共 96 帧。
-
-<a id="kunpeng"></a>
-
-## 北冥有鱼，鲲化为鹏
-
-Mac 上的 Metal 程序合成画面，C++ 程序合成鲸鸣、气泡声和音乐。成片右下角带有 JavaGuide 标识。
-
-以上是原工程的制作条件。仅阅读文字和复制提示词无需这些工具。
-
-## 校验本地文件
-
-[SHA256SUMS](SHA256SUMS) 记录首批本地素材及工程包的摘要。运行 `python3 scripts/build.py --check` 会校验已有且列入清单的文件，缺失的媒体只计数。维护者需要核对完整素材时再加 `--require-media`。

@@ -5,6 +5,10 @@
   "nav": "领航员号",
   "douyin_url": "https://www.douyin.com/video/7718309470262037795",
   "video_label": "上方 GPT-6.2 Astra · 下方 GPT-6.3 Astra",
+  "demos": [
+    {"model": "GPT-6.2 Astra", "file": "demos/gpt-6.2-astra.html"},
+    {"model": "GPT-6.3 Astra", "file": "demos/gpt-6.3-astra.html"}
+  ],
   "scenes": ["木星洛希极限", "领航低轨极光", "太阳氦闪警报"],
-  "focus": "47 秒对比视频。约第 25 秒，两座空间站同时拆解。约第 31 秒，点火。可以对照两版的部件布局和镜头运动。"
+  "focus": "打开任一版本，按 3 切换场景，按 4 拆开空间站，再按空格点燃木星。对比视频从第 25 秒开始拆解，约第 31 秒点火。"
 }

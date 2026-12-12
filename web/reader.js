@@ -86,6 +86,43 @@ function playVersion(index, first = false) {
   pressed(get("versions"), get("versions").children[comparison ? run.versions.length : index]);
 }
 
+function showPoster(url) {
+  screenBox.className = "poster";
+  const a = link(screenBox, "", url);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  const img = add(a, "img");
+  img.src = scene.poster;
+  img.alt = "在抖音观看《" + scene.title + "》";
+}
+
+function showOutputs() {
+  const demos = get("demos"), downloads = get("downloads");
+  demos.replaceChildren();
+  downloads.replaceChildren();
+  for (const demo of scene.demos || []) {
+    const row = add(demos, "div");
+    add(row, "strong", demo.model);
+    const open = link(row, "打开 3D ↗", demo.file);
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.setAttribute("aria-label", "打开 " + demo.model + " 互动展品");
+    const size = demo.kb + " KiB";
+    if (location.protocol === "file:") add(row, "small", "离线 HTML · " + size);
+    else {
+      const save = link(row, "下载 HTML · " + size, demo.file, true);
+      save.setAttribute("aria-label", "下载 " + demo.model + " 离线 HTML");
+    }
+  }
+  if (scene.downloads?.length) {
+    add(downloads, "strong", "下载");
+    for (const item of scene.downloads) {
+      const type = item.url.split(".").at(-1).toUpperCase();
+      link(downloads, item.label + " · " + type, item.url, true);
+    }
+  }
+}
+
 function populatePlayer() {
   video?.pause();
   video = null;
@@ -99,6 +136,12 @@ function populatePlayer() {
   douyin.hidden = !videoUrl;
   if (videoUrl) douyin.href = videoUrl;
   else douyin.removeAttribute("href");
+  showOutputs();
+  if (scene.poster && videoUrl && !run?.versions.some(v => v.file)) {
+    showPoster(videoUrl);
+    get("focus").textContent = run?.description || scene.focus;
+    return;
+  }
   if (scene.kind === "interactive") {
     screenBox.className = "question interactive";
     add(screenBox, "small", scene.scenes?.length ? "提示词中的场景" : "展品设想");
@@ -214,7 +257,7 @@ function filePane() {
   for (const still of run.stills || []) {
     if (still.file) link(paper, "下载" + still.name + "原图", still.file, true);
   }
-  const projects = run.versions.filter(v => v.bundle);
+  const projects = run.versions.filter(v => v.bundle && !scene.downloads?.some(item => item.url === v.bundle));
   if (projects.length) {
     add(paper, "h3", "制作工程");
     for (const v of projects) {
@@ -256,8 +299,8 @@ function showCase() {
   get("name").textContent = scene.title;
   const interactive = scene.kind === "interactive";
   get("credit").textContent = scene.source + "  ·  " + (interactive
-    ? "互动 3D" + (scene.douyin_url ? "" : "  ·  仅收录提示词")
-    : scene.duration + " 秒" + (run ? "" : "  ·  待实测"));
+    ? "互动 3D" + (scene.douyin_url || scene.demos?.length ? "" : "  ·  仅收录提示词")
+    : scene.duration + " 秒" + (run ? "" : "  ·  开放题"));
   get("collection").textContent = interactive ? "互动 3D" : "当古诗文有了画面";
   const model = get("model");
   model.replaceChildren();

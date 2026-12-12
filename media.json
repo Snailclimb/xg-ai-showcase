@@ -1,3 +1,22 @@
 {
-  "base_url": ""
+  "base_url": "",
+  "repository": "Snailclimb/xg-ai-showcase",
+  "pages_url": "",
+  "releases": {
+    "kunpeng": [
+      {"label": "4K 原片", "source": "original.mp4", "asset": "films/kunpeng-gpt-6.3-astra.mp4"},
+      {"label": "完整工程", "source": "v2.zip", "asset": "projects/kunpeng-gpt-6.3-astra.zip"},
+      {"label": "10 张原图", "source": "layers.zip", "asset": "assets/kunpeng-layers.zip"}
+    ],
+    "tianmu": [
+      {"label": "高清原片", "source": "original.mp4", "asset": "films/tianmu-gpt-6.3-astra.mp4"},
+      {"label": "完整工程", "source": "v2.zip", "asset": "projects/tianmu-gpt-6.3-astra.zip"},
+      {"label": "7 张原图", "source": "layers.zip", "asset": "assets/tianmu-layers.zip"}
+    ],
+    "navigator-station": [
+      {"label": "对比视频", "source": "comparison.mp4", "asset": "films/navigator-comparison.mp4"},
+      {"label": "6.2 工程", "source": "gpt-6.2-astra.zip", "asset": "projects/navigator-gpt-6.2-astra.zip"},
+      {"label": "6.3 工程", "source": "gpt-6.3-astra.zip", "asset": "projects/navigator-gpt-6.3-astra.zip"}
+    ]
+  }
 }

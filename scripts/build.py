@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 from urllib.parse import quote, urlsplit
 import zipfile
@@ -48,12 +49,12 @@ def check_douyin_url(record, path):
     ), f"{path}: invalid douyin_url, use a Douyin video URL or share link")
 
 
-def media_base():
-    setting = json.loads(read(ROOT / "media.json"))
-    url = os.getenv("XG_MEDIA_BASE_URL", setting["base_url"]).strip().rstrip("/")
+def public_base(url):
+    url = url.strip().rstrip("/")
     if url:
         parts = urlsplit(url)
         require(parts.scheme == "https" and parts.hostname and "@" not in parts.netloc
+                and not any(c in url for c in "<>()|\"'")
                 and "?" not in url and "#" not in url and chr(92) not in url and
                 not any(c.isspace() for c in url), "Use a public HTTPS media base URL without credentials or query parameters")
     return url
@@ -61,9 +62,10 @@ def media_base():
 
 class Media:
     """Resolve only referenced paths. Never fetch, sync or publish anything."""
-    def __init__(self, base, strict=False):
+    def __init__(self, base, strict=False, public=False):
         self.base = base
         self.strict = strict
+        self.public = public
         self.files = set()
         self.missing = set()
         self.checksums = {}
@@ -72,26 +74,57 @@ class Media:
             require(re.fullmatch("[a-f0-9]{64}", digest) and rel not in self.checksums, rel)
             self.checksums[rel] = digest
 
-    def resolve(self, directory, name):
-        require(isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9_./-]+", name)
-                and ".." not in name and not name.startswith(("/", ".")), f"Invalid media path: {name}")
-        file = directory / name
+    def verify(self, file, required=False):
         rel = file.relative_to(ROOT).as_posix()
-        require(file.resolve().is_relative_to(ROOT) and file.resolve() == file and
-                rel.startswith(("assets/", "downloads/")), f"Unsafe path: {rel}")
-        if not file.is_file():
-            require(not self.strict, f"Missing media: {rel}")
-            self.missing.add(rel)
-            return self.base + "/" + quote(rel) if self.base else None
-        require(file.stat().st_size, f"Empty media: {rel}")
+        require(not required or rel in self.checksums, f"No SHA-256 for {rel}")
         if rel in self.checksums and file not in self.files:
             sha = hashlib.sha256()
             with file.open("rb") as stream:
                 for block in iter(lambda: stream.read(1024 * 1024), b""):
                     sha.update(block)
             require(sha.hexdigest() == self.checksums[rel], f"Checksum mismatch: {rel}")
+
+    def resolve(self, directory, name, *, release=False):
+        require(isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9_./-]+", name)
+                and ".." not in name and not name.startswith(("/", ".")), f"Invalid media path: {name}")
+        file = directory / name
+        rel = file.relative_to(ROOT).as_posix()
+        require(file.resolve().is_relative_to(ROOT) and file.resolve() == file and
+                rel.startswith(("assets/", "downloads/")), f"Unsafe path: {rel}")
+        if self.public or not file.is_file():
+            require(not self.strict, f"Missing media: {rel}")
+            self.missing.add(rel)
+            return self.base + "/" + quote(rel) if self.base and not release else None
+        require(file.stat().st_size, f"Empty media: {rel}")
+        self.verify(file, required=release)
         self.files.add(file)
         return rel
+
+
+def load_downloads(settings, cases, resources, selected):
+    repo = settings["repository"]
+    require(re.fullmatch(r"[\w-]+/[\w.-]+", repo), "Invalid GitHub repository")
+    seen = set()
+    by_id = {c["id"]: c for c in cases}
+    for slug, entries in settings["releases"].items():
+        if selected and slug != selected:
+            continue
+        require(slug in by_id, f"Unknown release case: {slug}")
+        for entry in entries:
+            name, asset = entry["source"], entry["asset"]
+            require(re.fullmatch(r"[\w.-]+", name) and Path(name).suffix == Path(asset).suffix
+                    and re.fullmatch(r"(?:films/[\w.-]+\.mp4|(?:projects|assets)/[\w.-]+\.zip)", asset)
+                    and asset not in seen and entry["label"].strip()
+                    and isinstance(entry.get("published", False), bool), f"Invalid or duplicate asset: {asset}")
+            seen.add(asset)
+            path = ROOT / "downloads" / slug / name
+            require(path.relative_to(ROOT).as_posix() in resources.checksums,
+                    f"Missing SHA-256 for {name}")
+            url = resources.resolve(path.parent, name, release=True)
+            if not url and entry.get("published"):
+                url = f"https://github.com/{repo}/releases/download/{asset}"
+            if url:
+                by_id[slug].setdefault("downloads", []).append({"label": entry["label"], "url": url})
 
 
 def load_cases(resources, selected=None):
@@ -109,6 +142,9 @@ def load_cases(resources, selected=None):
         require(kind in {"video", "interactive"}, f"Unknown case type: {kind}")
         case = parse_record(meta, "title source focus")
         case.update(id=slug, kind=kind, runs=[], textUrl=local(case_dir, "prompt.txt"))
+        poster = ROOT / "docs/posters" / (slug + ".svg")
+        if poster.is_file():
+            case["poster"] = local(poster.parent, poster.name)
         case["prompt"] = read(ROOT / case["textUrl"])
         require(case["prompt"], f"{meta}: empty prompt")
         if kind == "interactive":
@@ -117,6 +153,13 @@ def load_cases(resources, selected=None):
             scenes = case.get("scenes", [])
             require(isinstance(scenes, list) and all(isinstance(s, str) and s.strip() for s in scenes),
                     f"{meta}: invalid scenes")
+            for demo in case.get("demos", []):
+                require(demo["model"].strip() and re.fullmatch(r"demos/[\w.-]+\.html", demo["file"]),
+                        f"{meta}: invalid demo")
+                demo["file"] = local(case_dir, demo["file"])
+                file = ROOT / demo["file"]
+                resources.verify(file, required=True)
+                demo["kb"] = round(file.stat().st_size / 1024)
             cases.append(case)
             continue
         require(isinstance(case.get("duration"), (int, float)) and case["duration"] > 0,
@@ -168,6 +211,7 @@ def render(cases, include_projects):
     data = copy.deepcopy(cases)
     if not include_projects:
         for c in data:
+            c.pop("downloads", None)
             for r in c["runs"]:
                 for v in r["versions"]:
                     v.pop("bundle", None)
@@ -202,34 +246,117 @@ def check_links():
     return count
 
 
-def pack(cases, resources, full, selected):
-    label = PROJECT + ("-" + selected if selected else "")
-    target = ROOT / "dist" / (f"{label}-full.zip" if full else f"{label}.zip")
-    target.parent.mkdir(exist_ok=True)
-    files = {f for f in resources.files if full or f.relative_to(ROOT).parts[0] == "assets"}
-    # Include only the text files directly used by the selected records.
+def reader_files(cases):
+    # The same allowlist is used by Pages and offline ZIPs.
+    files = {ROOT / name for name in ("web/reader.css", "web/reader.js", "REUSE.md")}
     for c in cases:
-        for k in ("textUrl", "shortUrl"):
+        for k in ("textUrl", "shortUrl", "poster"):
             if c.get(k):
                 files.add(ROOT / c[k])
+        for demo in c.get("demos", []):
+            files.add(ROOT / demo["file"])
         for run in c["runs"]:
             if run.get("materials"):
                 files.add(ROOT / run["materials"])
             for v in run["versions"]:
                 if v.get("followup"):
                     files.add(ROOT / v["followup"])
-    for name in ("web/reader.css", "web/reader.js"):
-        files.add(ROOT / name)
+    return files
+
+
+def write_output(out, copies, texts):
+    # Never silently include a stale attachment or an unrelated file in a public directory.
+    allowed = copies.keys() | texts.keys()
+    require(out.resolve() == out, f"Unsafe directory: {out}")
+    for item in out.rglob("*"):
+        require(not item.is_symlink() and (item.is_dir() or item in allowed or item.name == ".DS_Store"),
+                f"Unexpected file in output directory: {item}")
+    for target in sorted(allowed):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target in copies:
+            source = copies[target]
+            require(source.is_file() and source.resolve() == source, f"Unsafe source: {source}")
+            shutil.copyfile(source, target)
+        else:
+            target.write_text(texts[target], encoding="utf-8")
+
+
+def build_pages(cases):
+    out = ROOT / "dist/pages"
+    copies = {}
+    for source in reader_files(cases):
+        require(source.suffix in {".html", ".css", ".js", ".json", ".txt", ".md", ".svg"}, str(source))
+        copies[out / source.relative_to(ROOT)] = source
+    write_output(out, copies, {out / "index.html": render(cases, True)})
+    print("Pages preview:", out / "index.html")
+
+
+def prepare_releases(settings, resources):
+    out = ROOT / "dist/releases"
+    copies, sums = {}, {}
+    for slug, entries in settings["releases"].items():
+        for entry in entries:
+            src = ROOT / "downloads" / slug / entry["source"]
+            dest = out / entry["asset"]
+            require(src in resources.files and src.stat().st_size < 2**31, f"Missing or oversized: {src}")
+            digest = resources.checksums[src.relative_to(ROOT).as_posix()]
+            copies[dest] = src
+            sums.setdefault(dest.parent, []).append(f"{digest}  {dest.name}\n")
+    write_output(out, copies, {folder / "SHA256SUMS": "".join(sorted(lines))
+                               for folder, lines in sums.items()})
+    for folder, lines in sums.items():
+        print(f"{folder.name}: {len(lines)} attachments")
+
+
+def sync_links(cases, pages_url):
+    """Update only marked Markdown blocks, using explicitly published URLs."""
+    for case in cases:
+        slug = case["id"]
+        marker = f"<!-- showcase:{slug} -->"
+        end = "<!-- /showcase -->"
+        folder = (ROOT / case["textUrl"]).parent
+        for path in (ROOT / "README.md", folder / "README.md"):
+            body = path.read_text(encoding="utf-8")
+            if marker not in body:
+                continue
+            lines = [marker]
+            if case.get("demos"):
+                online = " 在线体验 |" if pages_url else ""
+                lines.extend(["", f"| 模型 |{online} 离线单文件 |",
+                              "| --- |" + (" --- |" if pages_url else "") + " --- |"])
+                for demo in case["demos"]:
+                    file = demo["file"]
+                    href = (ROOT / file).relative_to(path.parent).as_posix()
+                    launch = f" [打开 3D]({pages_url}/{file}) |" if pages_url else ""
+                    lines.append(f"| {demo['model']} |{launch} [HTML · {demo['kb']} KiB]({href}) |")
+            links = [f"[{item['label']}]({item['url']})" for item in case.get("downloads", [])]
+            if links:
+                lines.extend(["", "**下载**　" + " · ".join(links)])
+            if len(lines) > 1:
+                lines.append("")
+            lines.append(end)
+            before, _, rest = body.partition(marker)
+            block, found, after = rest.partition(end)
+            require(found and "<!-- showcase:" not in block and marker not in after, f"Bad marker: {path}")
+            updated = before + "\n".join(lines) + after
+            if updated != body:
+                path.write_text(updated, encoding="utf-8")
+
+
+def pack(cases, resources, full, selected):
+    label = PROJECT + ("-" + selected if selected else "")
+    target = ROOT / "dist" / (f"{label}-full.zip" if full else f"{label}.zip")
+    target.parent.mkdir(exist_ok=True)
+    files = reader_files(cases)
+    files.update(f for f in resources.files if full or f.relative_to(ROOT).parts[0] == "assets")
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=2) as z:
         for f in sorted(files):
             require(f.is_file() and f.resolve().is_relative_to(ROOT) and not f.is_symlink(), str(f))
             z.write(f, f"{label}/" + f.relative_to(ROOT).as_posix())
         z.writestr(f"{label}/index.html", render(cases, full))
-        z.writestr(f"{label}/REUSE.md", read(ROOT / "REUSE.md"))
-        if full:
-            records = "".join(f"{sha}  {name}\n" for name, sha in resources.checksums.items()
-                              if ROOT / name in files)
-            z.writestr(f"{label}/SHA256SUMS", records)
+        records = "".join(f"{sha}  {name}\n" for name, sha in resources.checksums.items()
+                          if ROOT / name in files)
+        z.writestr(f"{label}/SHA256SUMS", records)
     with zipfile.ZipFile(target) as z:
         require(z.testzip() is None, f"Corrupt archive {target}")
     print(target.name, f"{target.stat().st_size / 1048576:.1f} MiB")
@@ -240,20 +367,34 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--pack", action="store_true", help="build a local ZIP with referenced media")
     mode.add_argument("--check", action="store_true", help="validate metadata and available files only")
+    mode.add_argument("--pages", action="store_true", help="build a public reader without private media")
+    mode.add_argument("--releases", action="store_true", help="stage release attachments locally")
+    mode.add_argument("--sync-links", action="store_true", help="refresh published links in READMEs")
     parser.add_argument("--case", help="only include a named case in the ZIP or checks")
     parser.add_argument("--require-media", action="store_true", help="require all local media")
     args = parser.parse_args()
     require(not args.case or args.pack or args.check, "Use --case with --check or --pack")
-    resources = Media("" if args.pack else media_base(), strict=args.require_media)
+    settings = json.loads(read(ROOT / "media.json"))
+    public = args.pages or args.sync_links
+    require(not (public and args.require_media), "Public builds never use local media")
+    base = public_base(os.getenv("XG_MEDIA_BASE_URL", settings["base_url"]))
+    pages_url = public_base(settings["pages_url"])
+    resources = Media("" if args.pack or args.releases else base, strict=args.require_media, public=public)
     cases = load_cases(resources, args.case)
-    output = render(cases, True)
+    load_downloads(settings, cases, resources, args.case)
+    if args.sync_links:
+        sync_links(cases, pages_url)
     print(f"{len(cases)} cases, {sum(len(c['runs']) for c in cases)} runs, "
           f"{check_links()} local links, {len(resources.files)} local media, "
-          f"{len(resources.missing)} media not stored locally")
-    if args.check:
+          f"{len(resources.missing)} skipped or missing media")
+    if args.check or args.sync_links:
         return
+    if args.pages:
+        return build_pages(cases)
+    if args.releases:
+        return prepare_releases(settings, resources)
     if not args.case:
-        (ROOT / "index.html").write_text(output, encoding="utf-8")
+        (ROOT / "index.html").write_text(render(cases, True), encoding="utf-8")
     if args.pack:
         require(not any(p.startswith("assets/") for p in resources.missing),
                 "Offline ZIP needs local media. Run without --pack for the text or CDN reader.")

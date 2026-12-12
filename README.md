@@ -1,9 +1,9 @@
 <h1 align="center">XG AI Showcase</h1>
 
-<p align="center"><strong>AI 实测作品集</strong> · 看作品，读原始提示词</p>
+<p align="center"><strong>AI 实测作品集</strong> · 看成片，玩 3D，复制原始提示词</p>
 
 <p align="center">
-  <a href="#films">看短片</a> · <a href="#interactive">互动 3D</a> · <a href="#try">换你来拍</a> · <a href="#reader">本地阅读</a>
+  <a href="#films">看短片</a> · <a href="#interactive">互动 3D</a> · <a href="#try">换你来拍</a> · <a href="#reader">离线体验</a> · <a href="DOWNLOADS.md">成片与工程</a>
 </p>
 <a id="films"></a>
 
@@ -14,6 +14,9 @@
 [![《北冥有鱼，鲲化为鹏》插画海报，七头鲸鱼游过一只金色巨眼。点击观看成片。](docs/posters/kunpeng.svg)][kunpeng-video]
 
 **[▶ 看成片][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [详情](cases/video/kunpeng/README.md)
+
+<!-- showcase:kunpeng -->
+<!-- /showcase -->
 
 **怎么用 4 秒拍出鲲有多大？** 我让鲸鱼先出场。等镜头拉远，才看清一整头鲸鱼还没有鲲的瞳孔大。
 
@@ -32,6 +35,9 @@
 [![《洞天石扉，訇然中开》插画海报，仙鹤飞过日月同天的云海。点击观看成片。](docs/posters/tianmu.svg)][tianmu-video]
 
 **[▶ 看成片][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [详情](cases/video/tianmu/README.md)
+
+<!-- showcase:tianmu -->
+<!-- /showcase -->
 
 **石门打开时，观众站在哪儿？** 在白衣诗人身后。镜头越过他的肩头，观众才和他一起看见李白笔下的“日月照耀金银台”。
 
@@ -58,8 +64,19 @@
 
 **同一座空间站，两代模型做出来差多少？** 视频上方是 GPT-6.2 Astra，下方是 GPT-6.3 Astra。可以从第 25 秒看起，先看两座空间站怎么拆开，再看点燃木星时的镜头。
 
+**亲手拆一次领航员号。** 两版展品都能单独运行。点开下表的 HTML，在 GitHub 文件页选择 **Download raw file**，保存后用桌面浏览器打开。无需安装依赖，也能断网玩。
+
+<!-- showcase:navigator-station -->
+
+| 模型 | 离线单文件 |
+| --- | --- |
+| GPT-6.2 Astra | [HTML · 594 KiB](cases/interactive/navigator-station/demos/gpt-6.2-astra.html) |
+| GPT-6.3 Astra | [HTML · 611 KiB](cases/interactive/navigator-station/demos/gpt-6.3-astra.html) |
+
+<!-- /showcase -->
+
 <details>
-<summary>看《流浪地球》领航员号互动展品的按键设计</summary>
+<summary>试试这三个按键</summary>
 
 <kbd>2</kbd>　飞过舷窗，贴近 MOSS 的红眼。<br>
 <kbd>4</kbd>　拆解空间站，显示八处标注。<br>
@@ -71,7 +88,7 @@
 
 ## 换你来拍 · 满船清梦压星河
 
-这道题还没实测。只用两行提示词，试试让模型自己安排镜头。
+只用两行提示词，试试让模型自己安排镜头。
 
 ```text
 将中国古诗“醉后不知天在水，满船清梦压星河”
@@ -84,17 +101,19 @@
 
 <a id="reader"></a>
 
-## 本地阅读
+## 把作品带回本地
 
-在仓库根目录用 Python 3.10 或更高版本运行以下命令。
+只想体验空间站，下载上面任一版 HTML 就够了。想一边看作品、一边复制提示词，可以在仓库根目录用 Python 3.10 或更高版本生成阅读页。
 
 ```sh
 python3 scripts/build.py
 ```
 
-双击生成的 `index.html`，就能离线浏览作品说明、复制和下载提示词。观看抖音视频需要联网。
+双击生成的 `index.html`。选“领航员号”可以直接打开两个版本，选短片可以逐段看分镜、复制生图提示词。观看抖音视频需要联网。
 
-[分享你的作品](CONTRIBUTING.md) · [媒体配置](DOWNLOADS.md) · [复用说明](REUSE.md)
+克隆仓库就能拿到提示词、代码、插画海报和两份 3D 展品。原片、制作工程和图层包会单独放在 GitHub Releases，发布后可以在作品下方按需下载。
+
+[分享你的作品](CONTRIBUTING.md) · [下载与运行说明](DOWNLOADS.md) · [复用说明](REUSE.md)
 
 [kunpeng-video]: https://www.douyin.com/video/7718240599542943011
 [tianmu-video]: https://www.douyin.com/video/7718273716618038538

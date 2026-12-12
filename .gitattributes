@@ -1,0 +1,2 @@
+# Keep single-file builds byte-identical to SHA256SUMS on every platform.
+cases/interactive/*/demos/*.html -text linguist-generated=true

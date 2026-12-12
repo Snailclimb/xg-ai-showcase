@@ -6,6 +6,19 @@
 
 视频上方是 **GPT-6.2 Astra**，下方是 **GPT-6.3 Astra**。两版都把领航员号做成了能离线打开的 Three.js 互动展品。
 
+## 选一个版本，自己操作
+
+<!-- showcase:navigator-station -->
+
+| 模型 | 离线单文件 |
+| --- | --- |
+| GPT-6.2 Astra | [HTML · 594 KiB](demos/gpt-6.2-astra.html) |
+| GPT-6.3 Astra | [HTML · 611 KiB](demos/gpt-6.3-astra.html) |
+
+<!-- /showcase -->
+
+在 GitHub 打开 HTML 文件页，点右上方的 **Download raw file**。保存为 `.html` 后双击，用支持 WebGL 2 的桌面浏览器打开。两版可以分别开在两个标签页里。先按 `3` 看同一片极光下的双环，再按 `4` 比较拆解时的部件位置。
+
 ## 看哪几个镜头
 
 - **开场**　从木星云带切换到低轨极光和太阳氦闪，留意重力环和舷窗的光线变化。
@@ -14,7 +27,7 @@
 
 ## 互动设计
 
-提示词要求用 Three.js、TypeScript、Vite 和 vite-plugin-singlefile 交付单文件展品。以下快捷键用于展品，抖音链接提供录制好的对比视频。
+两版展品使用 Three.js 和 TypeScript，工程打包与运行方法见[制作环境](../../../DOWNLOADS.md#navigator-station)。
 
 | 按键 | 功能 |
 | --- | --- |
