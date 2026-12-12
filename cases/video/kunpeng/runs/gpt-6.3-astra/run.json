@@ -17,7 +17,7 @@
       "project": "kunpeng/v1.zip"
     },
     {
-      "name": "第二版",
+      "name": "成片",
       "file": "v2.mp4",
       "project": "kunpeng/v2.zip",
       "followup": "follow-up.txt"
@@ -29,7 +29,7 @@
     "end": 4
   },
   "materials": "image-prompts.txt",
-  "description": "鲲眼和鲸鱼分开生图，渲染代码再安排鲸群的位置和运动。两版沿用了相同的 10 张美术素材和声音母带。",
+  "description": "镜头拉远，游过鲲眼的鲸鱼还没有它的瞳孔大。鲲破海而出，双鳍在水幕里展开成翼。大鹏振翅，海面上荡开一圈巨浪。",
   "stills": [
     {
       "name": "鲲眼",
@@ -39,6 +39,5 @@
       "name": "鲸鱼",
       "file": "whale.png"
     }
-  ],
-  "focus": "看开头 4 秒。鲸鱼游过金色眼睛，观众才知道眼前这片“山脉”是一条鱼。对比两版里鲸鱼与瞳孔的相对大小。"
+  ]
 }

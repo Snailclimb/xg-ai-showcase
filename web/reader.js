@@ -81,7 +81,7 @@ function playVersion(index, first = false) {
   player.src = cut.file;
   if (resume && !first) player.play().catch(() => {});
   get("focus").textContent = (comparison
-    ? "原片第 " + cut.start + "–" + cut.end + " 秒。上方是初版，下方是第二版，声音来自第二版。"
+    ? "原片第 " + cut.start + "–" + cut.end + " 秒。上方是初版，下方是成片，声音来自成片。"
     : "") + (run.focus || scene.focus);
   pressed(get("versions"), get("versions").children[comparison ? run.versions.length : index]);
 }
@@ -98,7 +98,7 @@ function populatePlayer() {
   if (!available.length) {
     screenBox.className = "question";
     screenBox.style.setProperty("--ratio", "2.1");
-    add(screenBox, "small", run ? "已有实测 · 当前仅展示文字记录" : "开放题");
+    add(screenBox, "small", run ? "成片效果 · 文字版" : "画面设想");
     add(screenBox, "blockquote", (scene.quote || scene.title).replace("，", "，\n"));
     get("focus").textContent = run?.description || scene.focus;
     return;
@@ -136,7 +136,7 @@ function copyControl(text, label, download) {
     setTimeout(() => { b.textContent = label; }, 1700);
   });
   b.setAttribute("aria-live", "polite");
-  if (download) link(actions, "下载 TXT", download, true);
+  if (download) link(actions, "下载 " + download.split(".").at(-1).toUpperCase(), download, true);
 }
 function promptPane(short) {
   const text = short ? scene.brief : scene.prompt;
@@ -150,30 +150,40 @@ function promptPane(short) {
   }
   copyControl(text, short ? "复制简短提示词" : "复制完整提示词", short ? scene.shortUrl : scene.textUrl);
 }
-function followPane() {
-  const messages = [];
-  for (const v of run.versions) {
-    if (!v.message) continue;
-    add(paper, "h3", v.name + " · 追问原文");
-    add(paper, "p", v.message);
-    messages.push(v.message);
-    if (v.reference) {
-      figure("追问时一同发出的截图", v.reference);
-      link(paper, "下载这轮追问的附图", v.reference, true);
-    } else if ("reference" in v) add(paper, "small", "这轮追问还附有截图，当前版本未附原图。");
+function imagePane() {
+  const text = run.imagePrompts;
+  let blocks = text.split(/\n\s*\n/).map(block => {
+    const [heading, ...body] = block.split("\n");
+    return /\.(png|jpe?g|webp)$/i.test(heading) ? [heading, body.join("\n")] : ["", block];
+  });
+  if (run.materials.endsWith(".json")) {
+    try {
+      const entries = Object.entries(JSON.parse(text));
+      if (entries.length && entries.every(([, body]) => typeof body === "string")) blocks = entries;
+    } catch {
+      // Keep the original text readable even if a contributed file is malformed.
+    }
   }
-  add(paper, "h3", "成片里的变化");
-  add(paper, "p", run.focus || scene.focus);
-  add(paper, "p", run.description);
-  copyControl(messages.join("\n\n"), "复制追问原文");
+  for (const [heading, body] of blocks) {
+    if (heading) add(paper, "h3", heading);
+    add(paper, "p", body);
+  }
+  copyControl(text, "复制全部生图提示词", run.materials);
 }
 function filePane() {
-  add(paper, "h3", "实测记录");
+  add(paper, "h3", "模型与规格");
   add(paper, "p", [run.date, run.client, run.model, run.effort].filter(Boolean).join(" · "));
   if (run.resolution) add(paper, "small", "原片 " + run.resolution);
-  if (run.tools?.length) add(paper, "h3", run.tools.join(" · "));
+  if (run.tools?.length) add(paper, "small", run.tools.join(" · "));
+  add(paper, "h3", "成片效果");
   add(paper, "p", run.description);
-  if (run.materials) link(paper, "下载素材生图提示词", run.materials, true);
+  for (const v of run.versions) {
+    if (v.followup) link(paper, "下载补充提示词", v.followup, true);
+    if (v.reference) {
+      figure("参考图", v.reference);
+      link(paper, "下载参考图", v.reference, true);
+    }
+  }
   for (const still of run.stills || []) {
     if (still.file) link(paper, "下载" + still.name + "原图", still.file, true);
   }
@@ -204,14 +214,8 @@ function tabs() {
   }
   tab("分镜提示词", () => promptPane(false));
   if (scene.brief) tab("简短版", () => promptPane(true));
-  if (run?.versions.some(v => v.message)) tab("追问记录", followPane);
-  if (run) tab(run.versions.some(v => v.bundle) ? "工程" : "制作资料", filePane);
-  else tab("怎么测", () => {
-    for (const [heading, detail] of scene.testing || [["观察重点", scene.focus]]) {
-      add(paper, "h3", heading);
-      add(paper, "p", detail);
-    }
-  });
+  if (run?.imagePrompts) tab("生图提示词", imagePane);
+  if (run) tab("作品信息", filePane);
   area.firstChild.click();
 }
 function showCase() {
@@ -229,7 +233,7 @@ function showCase() {
   const label = r => [r.client, r.model, r.effort].filter(Boolean).join(" · ");
   if (scene.runs.length > 1) {
     const select = add(model, "select");
-    select.setAttribute("aria-label", "切换实测记录");
+    select.setAttribute("aria-label", "切换模型");
     scene.runs.forEach((r, i) => { add(select, "option", label(r) + " · " + r.date).value = i; });
     select.onchange = () => { run = scene.runs[select.value]; populatePlayer(); tabs(); };
   } else if (run) model.textContent = label(run);

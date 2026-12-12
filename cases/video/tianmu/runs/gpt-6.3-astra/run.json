@@ -18,7 +18,7 @@
       "project": "tianmu/v1.zip"
     },
     {
-      "name": "第二版",
+      "name": "成片",
       "file": "v2.mp4",
       "project": "tianmu/v2.zip",
       "followup": "follow-up.txt",
@@ -31,6 +31,5 @@
     "end": 15
   },
   "materials": "image-prompts.json",
-  "description": "两版的 7 张原图和生图提示词一致。新加的 96 帧主鹤动画由 Blender 渲染，Metal 把它合成到云海里。",
-  "focus": "穿过石门后，留意左下角飞进来的仙鹤。第一版里它横穿画面，第二版里它转身飞向远处的天宫。"
+  "description": "石门透出金光。镜头越过白衣诗人的肩头，穿过石门，日月同悬在云海之上。一只仙鹤从左下方飞来，转身飞向远处的天宫。"
 }

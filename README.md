@@ -1,39 +1,24 @@
 # XG AI Showcase · AI 实测作品集
 
-同一道题，AI 第一版能做到哪一步？再追问一句，它又改了什么？
-
-这里记录实际发给模型的提示词、每轮追加的要求、成品里能看到的变化，以及模型用了哪些工具。欢迎拿同一份提示词换个模型试试。
-
-[22 个选题](IDEAS.md) · [提交你的实测](CONTRIBUTING.md) · [制作环境与媒体配置](DOWNLOADS.md) · [复用说明](REUSE.md)
+这里分享 AI 作品、使用的模型和提示词。喜欢哪个画面，可以直接复制分镜，换个模型试试。
 
 ## 当古诗文有了画面
 
-把一段中文分镜交给 Codex 里的 GPT-6.3 Astra（Ultra），它调用 ImageGen 生成素材，写程序渲染画面、合成声音。下面两部短片都做了两轮。**目前公开文字记录、提示词和阅读页源码。视频、原图、追问截图和制作工程暂时保留在本地。**
+这两部 15 秒短片都使用了 Codex 中的 GPT-6.3 Astra（Ultra）。视频和原图暂时留在本地，下面用文字介绍成片效果。
 
-| 题目 | 拿走提示词 | 看实测过程 |
+| 作品 | 成片效果 | 提示词 |
 | --- | --- | --- |
-| [洞天石扉，訇然中开](cases/video/tianmu/README.md) | [15 秒分镜](cases/video/tianmu/prompt.txt) · [7 条生图词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) | [一张截图改了最后 5 秒](cases/video/tianmu/runs/gpt-6.3-astra/README.md) |
-| [北冥有鱼，鲲化为鹏](cases/video/kunpeng/README.md) | [15 秒分镜](cases/video/kunpeng/prompt.txt) · [10 条生图词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) | [只画了一头鲸鱼，怎么游出了七头？](cases/video/kunpeng/runs/gpt-6.3-astra/README.md) |
-| [满船清梦压星河](cases/video/star-river/README.md) | [简短版](cases/video/star-river/short.txt) · [12 秒分镜](cases/video/star-river/prompt.txt) | 待实测，欢迎来试 |
+| [洞天石扉，訇然中开](cases/video/tianmu/README.md) | 镜头越过白衣诗人的肩头，穿过石门。日月同天，一只仙鹤转身飞向云海深处的宫殿。 | [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) |
+| [北冥有鱼，鲲化为鹏](cases/video/kunpeng/README.md) | 镜头拉远，鲸群还没有鲲的瞳孔大。鲲破海而出，双鳍展开成翼，大鹏振翅穿云。 | [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) |
 
-### 只说一句“继续优化这个场景”，模型怎么知道要改哪里？
+**待实测**　[满船清梦压星河](cases/video/star-river/README.md) · [简短提示词](cases/video/star-river/short.txt) · [12 秒分镜](cases/video/star-river/prompt.txt)
 
-李白写“洞天石扉，訇然中开”。第一版里，镜头穿过石门，几只仙鹤横着飞过云海。
+## 本地阅读
 
-第二轮的文字只有上面这一句，还附了一张原片第 11 秒的截图。新一版里，离镜头最近的那只仙鹤从左下角飞进来，拍了两下翅膀，转身飞向远处的天宫。两版沿用了同样的 7 张场景和人物原图，工程里多了 96 帧用 Blender 渲染的仙鹤动画。
-
-### 分镜里要有鲸群，生图提示词里却写着“no other whales”
-
-《鲲化为鹏》开头，几头鲸鱼游过一只金色的眼睛，观众这才看出鲲的体型有多大。
-
-翻开工程里的提示词，第一条只画鲲眼，第二条单独画一头鲸鱼。渲染程序给七头鲸鱼分别安排位置、大小和摆尾时机。第二轮又调小了瞳孔右边那头鲸鱼，相同的眼睛看起来就更大了。
-
-## 在本地读提示词
-
-直接点表格里的链接即可阅读。想在同一页切换案例、复制分镜和追问，用 Python 3.10 或更新版本在仓库根目录运行以下命令，无需安装第三方包。
+用 Python 3.10 或更新版本在仓库根目录运行以下命令，双击生成的 `index.html`，就能切换作品、查看和复制提示词。
 
 ```sh
 python3 scripts/build.py
 ```
 
-双击生成的 `index.html` 即可使用。没有媒体文件时，阅读页只展示文字。已有本地素材时，可以切换初版、第二版和同步对比视频。
+[22 个选题](IDEAS.md) · [提交作品](CONTRIBUTING.md) · [媒体配置](DOWNLOADS.md) · [复用说明](REUSE.md)

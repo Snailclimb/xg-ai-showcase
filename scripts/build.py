@@ -115,7 +115,7 @@ def load_cases(resources, selected=None):
                 if "reference" in v:
                     v["reference"] = resources.resolve(media, v["reference"])
                 if "followup" in v:
-                    v["message"] = read(ROOT / local(rd, v["followup"]))
+                    v["followup"] = local(rd, v["followup"])
                 key = v.pop("project", None)
                 if key:
                     require(re.fullmatch(r"[a-z0-9._/-]+\.zip", key) and
@@ -130,6 +130,7 @@ def load_cases(resources, selected=None):
                 clip["file"] = resources.resolve(media, clip["file"])
             if "materials" in r:
                 r["materials"] = local(rd, r["materials"])
+                r["imagePrompts"] = read(ROOT / r["materials"])
             for img in r.get("stills", []):
                 img["file"] = resources.resolve(media, img["file"])
             case["runs"].append(r)
@@ -190,6 +191,9 @@ def pack(cases, resources, full, selected):
         for run in c["runs"]:
             if run.get("materials"):
                 files.add(ROOT / run["materials"])
+            for v in run["versions"]:
+                if v.get("followup"):
+                    files.add(ROOT / v["followup"])
     for name in ("web/reader.css", "web/reader.js"):
         files.add(ROOT / name)
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=2) as z:

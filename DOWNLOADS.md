@@ -1,6 +1,6 @@
 # 制作环境与媒体配置
 
-Git 仓库收录提示词、实测记录、阅读页和构建脚本。视频、图片、声音、制作工程和打包产物单独存放，目前没有公开下载地址。
+Git 仓库收录提示词、作品说明、阅读页和构建脚本。视频、图片、声音、制作工程和打包产物单独存放，目前没有公开下载地址。
 
 ## 阅读页如何找到素材
 
@@ -8,8 +8,8 @@ Git 仓库收录提示词、实测记录、阅读页和构建脚本。视频、�
 
 | 内容 | 路径示例 |
 | --- | --- |
-| 封面、两轮成片和对比视频 | `assets/tianmu/gpt-6.3-astra/cover.png`、`v1.mp4`、`v2.mp4`、`compare.mp4` |
-| 第二轮追问附图 | `assets/tianmu/gpt-6.3-astra/reference.png` |
+| 封面、视频和对比片段 | `assets/tianmu/gpt-6.3-astra/cover.png`、`v1.mp4`、`v2.mp4`、`compare.mp4` |
+| 参考图 | `assets/tianmu/gpt-6.3-astra/reference.png` |
 | 角色原图 | `assets/kunpeng/gpt-6.3-astra/eye.png` 和同目录的 `whale.png` |
 | 工程压缩包 | `downloads/tianmu/v1.zip`、`downloads/tianmu/v2.zip` |
 
@@ -25,13 +25,13 @@ XG_MEDIA_BASE_URL=https://cdn.example.com/showcase python3 scripts/build.py
 
 ## 洞天石扉，訇然中开
 
-两版都用支持 Metal 的 Mac 和 Xcode 命令行工具编译，用 FFmpeg 导出。编译脚本从 `/opt/homebrew/opt/libpng` 加载 libpng。渲染程序读取已有的仙鹤动画序列，直接导出无需 Blender。主鹤的转身动作由 Blender 生成，共 96 帧。
+原工程用支持 Metal 的 Mac 和 Xcode 命令行工具编译，用 FFmpeg 导出。编译脚本从 `/opt/homebrew/opt/libpng` 加载 libpng。渲染程序读取已有的仙鹤动画序列，直接导出无需 Blender。主鹤的转身动作由 Blender 生成，共 96 帧。
 
 <a id="kunpeng"></a>
 
 ## 北冥有鱼，鲲化为鹏
 
-Mac 上的 Metal 程序合成画面，C++ 程序合成鲸鸣、气泡声和音乐。两版使用相同的 10 张素材和音频母带，第二版另加 JavaGuide 标识。
+Mac 上的 Metal 程序合成画面，C++ 程序合成鲸鸣、气泡声和音乐。成片右下角带有 JavaGuide 标识。
 
 以上是原工程的制作条件。仅阅读文字和复制提示词无需这些工具。
 
