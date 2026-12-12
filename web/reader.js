@@ -98,6 +98,14 @@ function populatePlayer() {
   douyin.hidden = !run?.douyin_url;
   if (douyin.hidden) douyin.removeAttribute("href");
   else douyin.href = run.douyin_url;
+  if (scene.kind === "interactive") {
+    screenBox.className = "question interactive";
+    add(screenBox, "small", scene.scenes?.length ? "提示词中的场景" : "展品设想");
+    const list = add(screenBox, "ul");
+    for (const name of scene.scenes?.length ? scene.scenes : [scene.title]) add(list, "li", name);
+    get("focus").textContent = scene.focus;
+    return;
+  }
   const available = run?.versions.filter(v => v.file) || [];
   if (!available.length) {
     screenBox.className = "question";
@@ -141,7 +149,15 @@ function copyControl(text, label, download) {
     setTimeout(() => { b.textContent = label; }, 1700);
   });
   b.setAttribute("aria-live", "polite");
-  if (download) link(actions, "下载 " + download.split(".").at(-1).toUpperCase(), download, true);
+  if (download) {
+    const ext = download.split(".").at(-1).toUpperCase();
+    const a = link(actions, "下载 " + ext, download, true);
+    // Browsers may navigate to a file: URL instead of downloading the local text.
+    if (location.protocol === "file:") {
+      const mime = ext === "JSON" ? "application/json" : "text/plain";
+      a.href = "data:" + mime + ";charset=utf-8," + encodeURIComponent(text + "\n");
+    }
+  }
 }
 function promptPane(short) {
   const text = short ? scene.brief : scene.prompt;
@@ -150,6 +166,11 @@ function promptPane(short) {
     if (part) {
       add(paper, "h3", part[1].replace("-", "–").replace("秒", " 秒"));
       block = block.slice(part[0].length);
+    }
+    const section = block.match(/^(【[^】\n]+】)\n/);
+    if (section) {
+      add(paper, "h3", section[1]);
+      block = block.slice(section[0].length);
     }
     add(paper, "p", block);
   }
@@ -217,7 +238,7 @@ function tabs() {
       paper.scrollTop = 0;
     });
   }
-  tab("分镜提示词", () => promptPane(false));
+  tab(scene.kind === "interactive" ? "完整提示词" : "分镜提示词", () => promptPane(false));
   if (scene.brief) tab("简短版", () => promptPane(true));
   if (run?.imagePrompts) tab("生图提示词", imagePane);
   if (run) tab("作品信息", filePane);
@@ -232,7 +253,11 @@ function showCase() {
     else a.removeAttribute("aria-current");
   }
   get("name").textContent = scene.title;
-  get("credit").textContent = scene.source + "  ·  " + scene.duration + " 秒" + (run ? "" : "  ·  待实测");
+  const interactive = scene.kind === "interactive";
+  get("credit").textContent = scene.source + "  ·  " + (interactive
+    ? "互动 3D  ·  仅收录提示词"
+    : scene.duration + " 秒" + (run ? "" : "  ·  待实测"));
+  get("collection").textContent = interactive ? "互动 3D" : "当古诗文有了画面";
   const model = get("model");
   model.replaceChildren();
   const label = r => [r.client, r.model, r.effort].filter(Boolean).join(" · ");
@@ -246,7 +271,7 @@ function showCase() {
   tabs();
   const next = cases[(cases.indexOf(scene) + 1) % cases.length];
   get("pagination").replaceChildren();
-  if (cases.length > 1) link(get("pagination"), "下一题　" + next.title + "　→", "#" + next.id);
+  if (cases.length > 1) link(get("pagination"), "下一件作品　" + next.title + "　→", "#" + next.id);
   window.scrollTo(0, 0);
 }
 for (const c of cases) link(get("works"), c.nav || c.title, "#" + c.id);

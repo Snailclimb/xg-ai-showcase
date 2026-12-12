@@ -30,6 +30,9 @@ video { width:100%; height:100%; display:block; object-fit:contain; background:#
 #screen.question { background:#e8eae5; padding:clamp(25px,4.9vw,75px) clamp(25px,4.1vw,65px); display:grid; align-content:center }
 #screen.error { color:white; padding:30px }
 blockquote { font:600 clamp(24px,2.4vw,40px)/1.7 var(--song); letter-spacing:.08em; margin:10px 0; white-space:pre-line }
+#screen.interactive { aspect-ratio:auto; padding-block:clamp(24px,4vw,58px) }
+.interactive ul { list-style:none; margin:12px 0 0; padding:0; font:600 clamp(21px,2.1vw,32px)/1.7 var(--song); letter-spacing:.08em }
+.interactive li + li { border-top:1px solid #cfd4cc; margin-top:6px; padding-top:6px }
 .question small { font-size:15px; color:#515b55 }
 .tools { padding:17px 0; gap:14px; justify-content:space-between; flex-wrap:wrap; border-bottom:1px solid var(--rule) }
 #douyin { padding:7px 14px; border-radius:4px; color:white; background:var(--accent); font-size:14px; text-decoration:none; white-space:nowrap }
@@ -95,7 +98,7 @@ h2 { font:700 25px var(--song); margin:0 }
  footer > span:first-child { font-size:14px }
  #ideas p { grid-template-columns:1fr; gap:4px }
 }
-@media(max-width:430px){.wrap { width:91% } nav { gap:22px } footer.wrap { display:block } #pagination { display:block; margin-top:10px } }
+@media(max-width:430px){.wrap { width:91% } nav { gap:clamp(12px,5vw,22px) } footer.wrap { display:block } #pagination { display:block; margin-top:10px } }
 
 @media (min-width:901px) and (max-height:870px) {
   .wrap { width:min(92vw, 163vh, 1370px) }

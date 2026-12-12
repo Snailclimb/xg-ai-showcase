@@ -87,17 +87,29 @@ class Media:
 
 def load_cases(resources, selected=None):
     cases = []
-    for meta in sorted(ROOT.glob("cases/video/*/case.json")):
+    slugs = set()
+    for meta in sorted(ROOT.glob("cases/*/*/case.json")):
         case_dir = meta.parent
         slug = case_dir.name
         if selected and selected != slug:
             continue
         require(re.fullmatch(r"[a-z0-9-]+", slug), slug)
-        case = parse_record(meta, "title source focus duration")
-        case.update(id=slug, runs=[], prompt=read(case_dir / "prompt.txt"),
-                    textUrl=local(case_dir, "prompt.txt"))
-        require(case["prompt"] and isinstance(case["duration"], (int, float))
-                and case["duration"] > 0, f"{meta}: empty prompt or invalid duration")
+        require(slug not in slugs, f"Duplicate case id: {slug}")
+        slugs.add(slug)
+        kind = case_dir.parent.name
+        require(kind in {"video", "interactive"}, f"Unknown case type: {kind}")
+        case = parse_record(meta, "title source focus")
+        case.update(id=slug, kind=kind, runs=[], textUrl=local(case_dir, "prompt.txt"))
+        case["prompt"] = read(ROOT / case["textUrl"])
+        require(case["prompt"], f"{meta}: empty prompt")
+        if kind == "interactive":
+            scenes = case.get("scenes", [])
+            require(isinstance(scenes, list) and all(isinstance(s, str) and s.strip() for s in scenes),
+                    f"{meta}: invalid scenes")
+            cases.append(case)
+            continue
+        require(isinstance(case.get("duration"), (int, float)) and case["duration"] > 0,
+                f"{meta}: invalid duration")
         if case.get("short"):
             case["shortUrl"] = local(case_dir, case["short"])
             case["brief"] = read(ROOT / case["shortUrl"])
@@ -141,7 +153,7 @@ def load_cases(resources, selected=None):
             case["runs"].append(r)
         case["runs"].sort(key=lambda r: r["date"], reverse=True)
         cases.append(case)
-    require(cases, "No video cases")
+    require(cases, "No matching cases")
     return sorted(cases, key=lambda x: x.get("order", 999))
 
 
