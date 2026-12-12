@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>XG AI Showcase · AI 实测作品集</title>
+<link rel="stylesheet" href="web/reader.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#">XG <i>AI</i> Showcase</a>
+  <span class="brand-note">AI 实测作品集</span>
+  <nav id="works" aria-label="切换作品"></nav>
+  <button id="library" aria-haspopup="dialog">选题库</button>
+</div></header>
+<main class="wrap">
+  <article>
+    <div class="kicker" id="credit"></div>
+    <h1 id="name"></h1>
+    <div id="screen"></div>
+    <div class="tools">
+      <div class="switch" id="versions" aria-label="版本"></div>
+      <div id="model"></div>
+    </div>
+    <p id="focus"></p>
+  </article>
+  <aside aria-label="制作资料">
+    <div class="tabs" id="tabs"></div>
+    <div id="paper" tabindex="0"></div>
+    <div id="actions"></div>
+  </aside>
+</main>
+<footer class="wrap"><span>当古诗文有了画面</span><span id="pagination"></span></footer>
+<dialog id="choices">
+  <form method="dialog"><h2>下一道题拍什么？</h2><button>关闭</button></form>
+  <div id="ideas"></div>
+</dialog>
+<noscript>请启用 JavaScript 或打开同目录的 README.md 查看案例。</noscript>
+<script id="data" type="application/json"><!--CATALOG--></script>
+<script src="web/reader.js"></script>
+</body>
+</html>
