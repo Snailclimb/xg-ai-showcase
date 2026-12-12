@@ -95,9 +95,10 @@ function populatePlayer() {
   screenBox.replaceChildren();
   screenBox.className = "";
   const douyin = get("douyin");
-  douyin.hidden = !run?.douyin_url;
-  if (douyin.hidden) douyin.removeAttribute("href");
-  else douyin.href = run.douyin_url;
+  const videoUrl = scene.kind === "interactive" ? scene.douyin_url : run?.douyin_url;
+  douyin.hidden = !videoUrl;
+  if (videoUrl) douyin.href = videoUrl;
+  else douyin.removeAttribute("href");
   if (scene.kind === "interactive") {
     screenBox.className = "question interactive";
     add(screenBox, "small", scene.scenes?.length ? "提示词中的场景" : "展品设想");
@@ -255,7 +256,7 @@ function showCase() {
   get("name").textContent = scene.title;
   const interactive = scene.kind === "interactive";
   get("credit").textContent = scene.source + "  ·  " + (interactive
-    ? "互动 3D  ·  仅收录提示词"
+    ? "互动 3D" + (scene.douyin_url ? "" : "  ·  仅收录提示词")
     : scene.duration + " 秒" + (run ? "" : "  ·  待实测"));
   get("collection").textContent = interactive ? "互动 3D" : "当古诗文有了画面";
   const model = get("model");
@@ -267,6 +268,7 @@ function showCase() {
     scene.runs.forEach((r, i) => { add(select, "option", label(r) + " · " + r.date).value = i; });
     select.onchange = () => { run = scene.runs[select.value]; populatePlayer(); tabs(); };
   } else if (run) model.textContent = label(run);
+  else if (interactive && scene.douyin_url) model.textContent = scene.video_label || "";
   populatePlayer();
   tabs();
   const next = cases[(cases.indexOf(scene) + 1) % cases.length];

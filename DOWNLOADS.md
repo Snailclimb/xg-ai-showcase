@@ -4,7 +4,7 @@ Git 仓库收录提示词、作品说明、阅读页和构建脚本。成片可�
 
 ## 阅读页如何找到素材
 
-在 `run.json` 的 `douyin_url` 中填写抖音作品页地址，如 `https://www.douyin.com/video/作品ID`。也可填写 `https://v.douyin.com/` 开头的分享短链。阅读页会显示“在抖音观看”入口，点击后在新标签页打开作品。
+视频案例在 `run.json` 中填写 `douyin_url`，互动展品在 `case.json` 中填写同一字段，还可用 `video_label` 注明对比顺序。推荐使用抖音作品页地址，如 `https://www.douyin.com/video/作品ID`。也可填写 `https://v.douyin.com/` 开头的分享短链。阅读页会显示“在抖音观看”入口，点击后在新标签页打开作品。
 
 页内播放器优先使用本地视频。缺少本地文件时，播放器可使用下方配置的 OSS 或 CDN 地址。两者都没有时，抖音链接和文字提示词仍可使用。
 

@@ -1,23 +1,42 @@
-# XG AI Showcase
+<h1 align="center">XG AI Showcase</h1>
 
-**AI 实测作品集** · 在抖音看成片，展开分镜看提示词
+<p align="center"><strong>AI 实测作品集</strong> · 看作品，读原始提示词</p>
 
-[古诗文短片](#films) · [互动 3D](#interactive) · [待实测](#try) · [本地阅读](#reader)
-
+<p align="center">
+  <a href="#films">看短片</a> · <a href="#interactive">互动 3D</a> · <a href="#try">换你来拍</a> · <a href="#reader">本地阅读</a>
+</p>
 <a id="films"></a>
 
-## 当古诗文有了画面
+## 庄子的鲲，李白的仙界
 
-**GPT-6.3 Astra（Ultra）** · Codex · 每部 15 秒
+两部短片各 15 秒，都用 Codex 里的 **GPT-6.3 Astra（Ultra）** 制作。点击插画海报，在抖音看成片。
 
-### 洞天石扉，訇然中开
+[![《北冥有鱼，鲲化为鹏》插画海报，七头鲸鱼游过一只金色巨眼。点击观看成片。](docs/posters/kunpeng.svg)][kunpeng-video]
 
-镜头越过白衣诗人的肩头。石门一开，便是李白笔下的“日月照耀金银台”。
+**[▶ 看成片][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [详情](cases/video/kunpeng/README.md)
 
-**[▶ 在抖音观看][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [详情](cases/video/tianmu/README.md)
+**怎么用 4 秒拍出鲲有多大？** 我让鲸鱼先出场。等镜头拉远，才看清一整头鲸鱼还没有鲲的瞳孔大。
 
 <details>
-<summary>展开分镜 · 第 8–15 秒，穿过石门</summary>
+<summary>看开头 4 秒的分镜原文</summary>
+
+> 北冥深海，幽暗的蓝色海水中，一群渺小的鲸鱼缓缓游过。<br>
+> 镜头逐渐拉远，才发现它们正在一只巨大生物的眼睛前游动。<br>
+> 巨鲲缓缓睁开金色眼睛，庞大的身躯如同海底山脉，<br>
+> 仅仅轻微摆尾便引发巨大的海底暗流。
+
+</details>
+
+---
+
+[![《洞天石扉，訇然中开》插画海报，仙鹤飞过日月同天的云海。点击观看成片。](docs/posters/tianmu.svg)][tianmu-video]
+
+**[▶ 看成片][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [详情](cases/video/tianmu/README.md)
+
+**石门打开时，观众站在哪儿？** 在白衣诗人身后。镜头越过他的肩头，观众才和他一起看见李白笔下的“日月照耀金银台”。
+
+<details>
+<summary>看最后 7 秒的分镜原文</summary>
 
 > 镜头从诗人的肩膀上方缓慢向前飞行，穿过巨大的石门。<br>
 > 眼前忽然出现一个浩瀚无底的仙界。<br>
@@ -29,54 +48,54 @@
 
 </details>
 
-### 北冥有鱼，鲲化为鹏
+<a id="interactive"></a>
 
-怎么用 4 秒拍出鲲有多大？镜头拉远，游过它眼前的鲸鱼还没有它的瞳孔大。
+## 按下空格，点燃木星
 
-**[▶ 在抖音观看][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [详情](cases/video/kunpeng/README.md)
+[![领航员号国际空间站插画海报。点击观看 GPT-6.2 Astra 与 GPT-6.3 Astra 的上下对比。](docs/posters/navigator-station.svg)][station-video]
+
+**[▶ 看对比 · 47 秒][station-video]** · [完整提示词](cases/interactive/navigator-station/prompt.txt) · [详情](cases/interactive/navigator-station/README.md)
+
+**同一座空间站，两代模型做出来差多少？** 视频上方是 GPT-6.2 Astra，下方是 GPT-6.3 Astra。可以从第 25 秒看起，先看两座空间站怎么拆开，再看点燃木星时的镜头。
 
 <details>
-<summary>展开分镜 · 开头 4 秒，鲸群与鲲眼</summary>
+<summary>看《流浪地球》领航员号互动展品的按键设计</summary>
 
-> 北冥深海，幽暗的蓝色海水中，一群渺小的鲸鱼缓缓游过。<br>
-> 镜头逐渐拉远，才发现它们正在一只巨大生物的眼睛前游动。<br>
-> 巨鲲缓缓睁开金色眼睛，庞大的身躯如同海底山脉，<br>
-> 仅仅轻微摆尾便引发巨大的海底暗流。
+<kbd>2</kbd>　飞过舷窗，贴近 MOSS 的红眼。<br>
+<kbd>4</kbd>　拆解空间站，显示八处标注。<br>
+<kbd>空格</kbd>　喷口亮起，光束射向木星。
 
 </details>
 
-<a id="interactive"></a>
-
-## 互动 3D · 领航员号
-
-用 Three.js 把《流浪地球》里的领航员号国际空间站做成离线展品。提示词设定了三种场景，也写明了交互方式。按 `4` 拆解空间站，按空格键点燃木星。
-
-**[完整提示词](cases/interactive/navigator-station/prompt.txt)** · [展品设想](cases/interactive/navigator-station/README.md) · 仅收录提示词
-
 <a id="try"></a>
 
-## 待实测 · 满船清梦压星河
+## 换你来拍 · 满船清梦压星河
 
-> 醉后不知天在水，满船清梦压星河。——《题龙阳县青草湖》
+这道题还没实测。只用两行提示词，试试让模型自己安排镜头。
 
-- [简短提示词](cases/video/star-river/short.txt)只给诗句、时长和风格，镜头由模型设计。
-- [12 秒分镜](cases/video/star-river/prompt.txt)从诗人的指尖触水写到镜头旋转 180 度，湖中的倒影化作银河。
+```text
+将中国古诗“醉后不知天在水，满船清梦压星河”
+拍摄成一段12秒的东方浪漫主义电影。
+```
 
-[查看这道题](cases/video/star-river/README.md) · [浏览 22 个古诗文选题](IDEAS.md)
+同一句诗还有一份[12 秒分镜](cases/video/star-river/prompt.txt)。诗人的指尖碰到湖面，涟漪荡开。镜头缓缓转过 180 度，小舟还是原来的朝向，船底已经划过了银河。
+
+[简短版](cases/video/star-river/short.txt) · [题目详情](cases/video/star-river/README.md) · [22 个选题](IDEAS.md) · **[投稿](CONTRIBUTING.md)**
 
 <a id="reader"></a>
 
 ## 本地阅读
 
-想在同一页切换作品、复制或下载提示词，可以在仓库根目录用 Python 3.10 或更高版本运行以下命令。
+在仓库根目录用 Python 3.10 或更高版本运行以下命令。
 
 ```sh
 python3 scripts/build.py
 ```
 
-双击生成的 `index.html` 即可离线阅读，无需安装第三方包。观看抖音视频需要联网。
+双击生成的 `index.html`，就能离线浏览作品说明、复制和下载提示词。观看抖音视频需要联网。
 
 [分享你的作品](CONTRIBUTING.md) · [媒体配置](DOWNLOADS.md) · [复用说明](REUSE.md)
 
-[tianmu-video]: https://www.douyin.com/video/7718273716618038538
 [kunpeng-video]: https://www.douyin.com/video/7718240599542943011
+[tianmu-video]: https://www.douyin.com/video/7718273716618038538
+[station-video]: https://www.douyin.com/video/7718309470262037795

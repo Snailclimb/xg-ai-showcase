@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+<title id="title">领航员号 · 47 秒对比视频</title>
+<desc id="desc">插画海报。双环空间站从木星前飞过，画面左侧是指令舱的红眼。比较 GPT-6.2 Astra 与 GPT-6.3 Astra 的互动展品。</desc>
+<defs>
+  <radialGradient id="night" cx=".75" cy=".55" r=".75">
+    <stop stop-color="#274665"/><stop offset=".56" stop-color="#111e34"/><stop offset="1" stop-color="#090f20"/>
+  </radialGradient>
+  <radialGradient id="shade" cx=".35" cy=".75" r=".68">
+    <stop offset=".32" stop-color="#241c29" stop-opacity=".04"/>
+    <stop offset=".85" stop-color="#130e23" stop-opacity=".55"/>
+    <stop offset=".985" stop-color="#381823" stop-opacity=".7"/>
+    <stop offset="1" stop-color="#ffbc7a" stop-opacity=".82"/>
+  </radialGradient>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#fbeecc"/><stop offset=".26" stop-color="#c8dee9"/>
+    <stop offset=".54" stop-color="#6e8aa7"/><stop offset=".55" stop-color="#2e4361"/>
+    <stop offset=".85" stop-color="#0c1d38"/><stop offset="1" stop-color="#a5cde4"/>
+  </linearGradient>
+  <radialGradient id="gold" cx=".3" cy=".2" r=".82">
+    <stop stop-color="#fff9bc"/><stop offset=".48" stop-color="#e9a644"/>
+    <stop offset=".8" stop-color="#8f4723"/><stop offset="1" stop-color="#42273a"/>
+  </radialGradient>
+  <radialGradient id="red"><stop stop-color="#ffefab"/><stop offset=".35" stop-color="#ff4528"/><stop offset="1" stop-color="#a9161b" stop-opacity="0"/></radialGradient>
+  <pattern id="stars" width="247" height="145" patternUnits="userSpaceOnUse" fill="#c2daf5">
+    <circle cx="42" cy="30" r="1.7"/><circle cx="79" cy="86" r=".9"/><circle cx="116" cy="6" r="1"/>
+    <circle cx="124" cy="60" r="1.3"/><circle cx="188" cy="101" r="1.4"/><circle cx="26" cy="130" r=".8"/>
+    <circle cx="63" cy="51" r=".75"/><circle cx="220" cy="72" r=".7"/><circle cx="6" cy="65" r="1"/>
+  </pattern>
+  <pattern id="cells" width="16" height="13" patternUnits="userSpaceOnUse">
+    <path fill="#153f7d" stroke="#7da8cb" stroke-width="1" d="M0 0H16V13H0Z"/>
+  </pattern>
+  <clipPath id="planet"><circle cx="1070" cy="-175" r="530"/></clipPath>
+  <g id="panel">
+    <path stroke="#f4c98e" stroke-width="2" fill="url(#cells)" d="M-47-109H47V-21H-47Z"/>
+    <path stroke="#e1d1b6" stroke-width="2" d="M0-109V0M-47-65H47"/>
+  </g>
+  <g id="ring" fill="none">
+    <path stroke="#26374e" stroke-width="11" d="M0-145V145M-60-73L60 73M60-73L-60 73"/>
+    <path stroke="#b5cbd5" stroke-width="5" d="M-2-145V145M-60-75L60 71M60-75L-60 71"/>
+    <ellipse rx="69" ry="145" stroke="#071629" stroke-width="27"/>
+    <ellipse cx="6" rx="69" ry="145" stroke="url(#steel)" stroke-width="18"/>
+    <ellipse cx="7" rx="69" ry="145" stroke="#081526" stroke-width="15" stroke-dasharray="2 16"/>
+    <ellipse cx="-5" rx="69" ry="145" stroke="#42536a" stroke-width="10"/>
+    <ellipse cx="-6" rx="69" ry="145" stroke="currentColor" stroke-width="5" stroke-dasharray="10 4"/>
+    <ellipse cx="-11" rx="69" ry="145" stroke="#e0e7e1" stroke-width="1.6"/>
+  </g>
+  <clipPath id="front"><path d="M0-164H98V164H0Z"/></clipPath>
+  <g id="tank">
+    <circle r="16" fill="url(#gold)" stroke="#402821"/>
+    <path d="M-16-2Q0 3 16-2" stroke="#ffe295" stroke-width="1.8" fill="none"/>
+  </g>
+</defs>
+<path fill="url(#night)" d="M0 0H1200V400H0Z"/>
+<path fill="url(#stars)" opacity=".72" d="M0 0H1200V400H0Z"/>
+<g clip-path="url(#planet)">
+  <path fill="#dc995e" d="M490 0H1200V400H490Z"/>
+  <g transform="rotate(17 870 166)">
+    <path fill="#f4c892" d="M400-70Q637-18 769-38T1250-68V-8Q1000-14 898 6T400-7Z"/>
+    <path fill="#b76142" d="M370 22Q580-15 810 22T1300-2V66Q1061 112 868 72T370 75Z"/>
+    <path fill="#f5d6aa" d="M399 68Q603 44 795 75Q945 111 1045 67Q1126 34 1296 62V123Q1228 102 1080 136Q986 157 875 114T399 134Z"/>
+    <path fill="#97452e" d="M422 163Q573 95 806 149T1281 122V176Q1010 253 788 202T422 216Z"/>
+    <path fill="#f9c588" d="M484 209Q655 172 786 211T1281 196V264Q1044 302 822 254T484 257Z"/>
+    <path fill="#75382f" d="M566 282Q716 227 908 277T1282 282V363H507Z"/>
+    <path fill="none" stroke="#fee2ad" stroke-width="5" d="M535 42Q650 12 823 47T1293 20M603 182Q649 129 834 182T1244 147M609 272Q750 225 922 267T1270 249"/>
+    <ellipse cx="1062" cy="96" rx="108" ry="40" fill="#f7bc81"/>
+    <ellipse cx="1068" cy="96" rx="85" ry="32" fill="#a04331"/>
+    <ellipse cx="1063" cy="98" rx="65" ry="23" fill="#d76b3d"/>
+    <ellipse cx="1074" cy="96" rx="35" ry="13" fill="#a0412d"/>
+  </g>
+  <circle cx="1070" cy="-175" r="530" fill="url(#shade)"/>
+</g>
+<path d="M608 392Q917 300 1280 51M480 58Q740 398 1238 383" stroke="#badbee" stroke-width="1" fill="none" opacity=".32"/>
+<g transform="translate(837 212) rotate(-15)">
+  <g transform="translate(122 0) skewX(20)">
+    <use xlink:href="#panel"/><use xlink:href="#panel" transform="scale(1 -1)"/>
+  </g>
+  <path d="M165-12L187-63L239-61L211-10V10L239 61L187 63L165 12Z" fill="#c64229" stroke="#f09b63" stroke-width="3"/>
+  <path d="M174-12L195-60M187-12L208-60M199-12L222-60M174 12L195 60M187 12L208 60M199 12L222 60" stroke="#632539" stroke-width="4"/>
+  <use xlink:href="#ring" transform="translate(42 0) scale(.77)" color="#87e1ff"/>
+  <use xlink:href="#ring" transform="translate(-61 0)" color="#ffe093"/>
+  <path stroke="#081322" stroke-width="2" fill="url(#steel)" d="M-239-14H-152V-9H197L231-24V24L197 9H-152V14H-239Z"/>
+  <path fill="url(#steel)" stroke="#102138" d="M-136-28H62V28H-136ZM129-19H182V19H129Z"/>
+  <path d="M-124-28V27M-75-28V27M-50-28V27M-4-28V27M6-28V27M153-19V19M174-19V19" stroke="#142337" stroke-width="5"/>
+  <ellipse cx="232" rx="6" ry="23" fill="#a5eaff"/>
+  <g color="#87e1ff" transform="translate(42 0) scale(.77)" clip-path="url(#front)"><use xlink:href="#ring"/></g>
+  <g color="#ffe093" transform="translate(-61)" clip-path="url(#front)"><use xlink:href="#ring"/></g>
+  <use xlink:href="#tank" x="-172" y="-22"/><use xlink:href="#tank" x="-141" y="-24"/>
+  <use xlink:href="#tank" x="-172" y="22"/><use xlink:href="#tank" x="-141" y="24"/>
+  <use xlink:href="#tank" x="-153"/>
+  <path fill="url(#steel)" d="M-267-13L-249-27H-211L-194-16V16L-211 27H-249L-267 13Z"/>
+  <path stroke="#162c40" stroke-width="5" d="M-247-26V26M-216-26V26M-242-11H-222"/>
+  <ellipse cx="-267" rx="8" ry="14" fill="#172137" stroke="#a9bfd2" stroke-width="2"/>
+  <circle cx="-270" r="21" fill="url(#red)"/><ellipse cx="-270" rx="3" ry="6" fill="#ffefd5"/>
+</g>
+<g fill="#f6e9d2" font-family="Songti SC,STSong,Noto Serif CJK SC,SimSun,serif">
+  <text x="63" y="100" font-size="30" letter-spacing="5">流浪地球 · 互动 3D</text>
+  <text x="56" y="229" font-size="106" letter-spacing="8" font-weight="700">领航员号</text>
+  <circle cx="90" cy="310" r="28" fill="#ff9860"/>
+  <path d="M83 297L103 310L83 323Z" fill="#152037"/>
+  <text x="139" y="321" font-family="Georgia,serif" font-size="34" letter-spacing="3">00:47</text>
+</g>
+</svg>

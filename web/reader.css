@@ -40,7 +40,7 @@ blockquote { font:600 clamp(24px,2.4vw,40px)/1.7 var(--song); letter-spacing:.08
 #model { color:var(--sub); font-size:13px }
 #model select { padding:4px; border:1px solid var(--rule); max-width:100% }
 .switch { gap:3px; border-radius:6px; background:#ebeae3; padding:3px; max-width:100%; overflow-x:auto }
-.switch:empty,.tools:has(.switch:empty):has(#model:empty) { display:none }
+.switch:empty,.tools:has(.switch:empty):has(#model:empty):has(#douyin[hidden]) { display:none }
 .switch button { padding:6px 15px; border-radius:4px; color:var(--sub); font-size:14px }
 .switch button[aria-pressed=true] { background:#232822; color:white }
 #focus { line-height:1.9; color:#4e514b; margin:18px 0 0 }

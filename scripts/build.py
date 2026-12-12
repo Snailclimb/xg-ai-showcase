@@ -39,6 +39,15 @@ def parse_record(path, keys):
     return data
 
 
+def check_douyin_url(record, path):
+    if "douyin_url" not in record:
+        return
+    url = record["douyin_url"]
+    require(isinstance(url, str) and re.fullmatch(
+        r"https://(?:www\.douyin\.com/video/[0-9]+|v\.douyin\.com/[a-zA-Z0-9_-]+)/?", url
+    ), f"{path}: invalid douyin_url, use a Douyin video URL or share link")
+
+
 def media_base():
     setting = json.loads(read(ROOT / "media.json"))
     url = os.getenv("XG_MEDIA_BASE_URL", setting["base_url"]).strip().rstrip("/")
@@ -103,6 +112,8 @@ def load_cases(resources, selected=None):
         case["prompt"] = read(ROOT / case["textUrl"])
         require(case["prompt"], f"{meta}: empty prompt")
         if kind == "interactive":
+            check_douyin_url(case, meta)
+            require(isinstance(case.get("video_label", ""), str), f"{meta}: invalid video_label")
             scenes = case.get("scenes", [])
             require(isinstance(scenes, list) and all(isinstance(s, str) and s.strip() for s in scenes),
                     f"{meta}: invalid scenes")
@@ -120,11 +131,7 @@ def load_cases(resources, selected=None):
             r = parse_record(path, "model client date cover versions description")
             local(rd, "README.md")
             r["id"] = rd.name
-            if "douyin_url" in r:
-                url = r["douyin_url"]
-                require(isinstance(url, str) and re.fullmatch(
-                    r"https://(?:www\.douyin\.com/video/[0-9]+|v\.douyin\.com/[a-zA-Z0-9_-]+)/?", url
-                ), f"{path}: invalid douyin_url, use a Douyin video URL or share link")
+            check_douyin_url(r, path)
             r["cover"] = resources.resolve(media, r["cover"])
             for v in r["versions"]:
                 require(v.get("name"), f"{path}: unnamed version")

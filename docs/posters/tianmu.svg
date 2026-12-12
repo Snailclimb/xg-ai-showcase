@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title desc">
+<title id="title">洞天石扉，訇然中开 · 15 秒短片</title>
+<desc id="desc">插画海报。天姥山间日月同天，白鹤飞过云海，山巅露出重重楼阁。</desc>
+<defs>
+  <linearGradient id="sky" x1="0" y1="1" x2=".55" y2="0">
+    <stop stop-color="#fff5d9"/><stop offset=".6" stop-color="#f8cd8e"/><stop offset="1" stop-color="#88b6b5"/>
+  </linearGradient>
+  <linearGradient id="paper">
+    <stop stop-color="#fff4d9"/><stop offset=".33" stop-color="#fff1cf" stop-opacity=".98"/>
+    <stop offset=".61" stop-color="#ffe6b8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="cliff" x1="0" x2=".2" y1="0" y2="1">
+    <stop stop-color="#184751"/><stop offset=".45" stop-color="#326363"/><stop offset="1" stop-color="#aabda2"/>
+  </linearGradient>
+  <linearGradient id="fall" x1="0" x2="0" y1="0" y2="1">
+    <stop stop-color="#fff8d9"/><stop offset="1" stop-color="#f9f2d7" stop-opacity=".18"/>
+  </linearGradient>
+  <radialGradient id="sun">
+    <stop stop-color="#ffe7a9"/><stop offset="1" stop-color="#ffda8a" stop-opacity="0"/>
+  </radialGradient>
+  <path id="peak" d="M0 0L17-27L24-62L33-74L41-78L49-140L55-143L61-159L75-173L82-163L87-128L94-130L107-102L111-76L131-63L162 0Z"/>
+  <path id="mist" d="M0 27Q52 12 120 15Q151 4 207 12Q252-7 324 4Q371 13 477 7Q520-2 587 7Q659 22 723 11Q792 3 865 20L939 34Q807 27 660 31Q608 33 623 38L681 44Q539 54 465 43Q375 32 286 41Q243 37 311 29Q397 24 343 21Q322 18 266 22Q198 29 136 23Z"/>
+  <g id="pine">
+    <path fill="none" stroke="currentColor" stroke-width="3.5" d="M0 0Q-9-17 3-30L7-41M-4-10L9-19H22M-2-22L-9-28H-21"/>
+    <path fill="currentColor" d="M-32-27Q-29-31-24-31Q-15-40-4-32L3-26ZM-6-40Q0-47 5-45Q8-52 18-45L24-40ZM3-16Q11-25 19-22Q26-29 37-17Z"/>
+  </g>
+  <g id="floor">
+    <path d="M-21 0H21V-16H-21Z" fill="#813d28"/>
+    <path d="M-18-4V-13M-9-4V-13M0-4V-13M9-4V-13M18-4V-13" stroke="#ffce74" stroke-width="4"/>
+    <path d="M-35-23Q-20-15-9-29H9Q20-15 35-23L27-16Q16-13 0-14Q-16-13-27-16Z" fill="#193c41" stroke="#f6c37e" stroke-width="1.3"/>
+    <path d="M-25-3H25V1H-25Z" fill="#623622"/>
+  </g>
+  <g id="tower">
+    <use xlink:href="#floor"/>
+    <use xlink:href="#floor" transform="translate(0 -22) scale(.82)"/>
+    <use xlink:href="#floor" transform="translate(0 -40) scale(.63)"/>
+    <path fill="#17383a" d="M-8-58L-2-63L0-78L2-63L8-58Z"/>
+    <circle cy="-68" r="2.5" fill="#efaf4d"/>
+  </g>
+  <g id="crane">
+    <path fill="#253e47" d="M-32 1L-80 21L-32 5L-72 25L-17 6Z"/>
+    <path fill="#f8ecd0" d="M-6-2Q-34-33-62-33L-102-14L-65-17L-10 8Z"/>
+    <path fill="#21424b" d="M-46-25L-69-34L-115-9L-93-15L-104-5L-81-12L-87-4L-61-13Z"/>
+    <path fill="#fffbee" d="M-48 5Q-25-5-12-3Q8-2 18-8L58-21Q66-25 73-20L66-16L25-3Q9 2 1 7Q-8 12-26 8Z"/>
+    <path fill="#243b43" d="M54-16Q71-23 74-21L97-22L68-17L41-10Z"/>
+    <path fill="#b23616" d="M58-21Q67-27 73-21Z"/>
+    <path fill="#fffdf0" d="M-20 0Q-29-42 2-79L21-96L4-55L5-38L-3 1Z"/>
+    <path fill="#223843" d="M-14-50Q-5-78 21-96L12-76L24-86L11-64L21-69L5-47L11-49L-1-31L-2-52L-8-36Z"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1200V400H0Z"/>
+<circle cx="766" cy="153" r="300" fill="url(#sun)"/>
+<circle cx="766" cy="153" r="109" fill="none" stroke="#fffae3" opacity=".65"/>
+<circle cx="766" cy="153" r="90" fill="#f28a4b"/>
+<circle cx="1073" cy="64" r="32" fill="#fff7dc"/>
+<g fill="#fff8db" opacity=".74">
+  <use xlink:href="#mist" transform="translate(329 87) scale(.64 .35)"/>
+  <use xlink:href="#mist" transform="translate(804 109) scale(.58 .23)"/>
+  <use xlink:href="#mist" transform="translate(53 53) scale(.55 .23)"/>
+</g>
+<path fill="#dba56b" d="M330 283L450 176L489 181L538 141L556 148L579 133L600 144L649 113L696 142L718 139L771 186L805 165L818 169L867 130L900 145L938 119L953 126L999 100L1077 165L1118 144L1200 176V400H330Z" opacity=".64"/>
+<g fill="#81a399">
+  <use xlink:href="#peak" transform="translate(313 305) scale(1.1 1.2)"/>
+  <use xlink:href="#peak" transform="translate(434 312) scale(1.55 1.5)"/>
+  <use xlink:href="#peak" transform="translate(500 307) scale(1.03 1.1)"/>
+  <use xlink:href="#peak" transform="translate(580 327) scale(1.2 .91)"/>
+  <use xlink:href="#peak" transform="translate(670 321) scale(1.42 .82)"/>
+  <use xlink:href="#peak" transform="translate(747 298) scale(1.7 .68)"/>
+  <use xlink:href="#peak" transform="translate(934 293) scale(1 1)"/>
+  <use xlink:href="#peak" transform="translate(1000 309) scale(1.39 .93)"/>
+</g>
+<use xlink:href="#mist" transform="translate(372 190) scale(1.25 .75)" fill="#fff4ce"/>
+<path fill="url(#cliff)" d="M784 393L814 289L838 275L850 209L864 197L897 192L908 161H953L969 185L1020 193L1043 218L1065 230L1083 308L1111 400Z"/>
+<path fill="#c8b581" d="M849 218L863 192L889 193L864 217L855 273L835 293ZM894 204L910 160H934L915 170L913 192L903 197L885 253ZM961 228L979 193L995 194L978 219L974 242Z"/>
+<path fill="url(#fall)" d="M857 203H868L861 329L836 348ZM874 201H877L869 327L862 336ZM989 213H1007L1016 337H985ZM1014 210H1018L1026 311L1021 313Z"/>
+<use xlink:href="#tower" transform="translate(932 165) scale(1.17)"/>
+<use xlink:href="#floor" transform="translate(894 183) scale(.69)"/>
+<use xlink:href="#tower" transform="translate(986 195) scale(.72)"/>
+<use xlink:href="#floor" transform="translate(953 190) scale(.67)"/>
+<path fill="#316566" d="M1048 278L1069 241L1082 233H1116L1130 250L1150 276Z"/>
+<path fill="#c9b78c" d="M1065 263L1072 243L1084 234L1096 235L1081 244Z"/>
+<use xlink:href="#tower" transform="translate(1095 235) scale(.74)"/>
+<use xlink:href="#pine" transform="translate(1020 212) scale(.8)" color="#264a43"/>
+<use xlink:href="#pine" transform="translate(853 223) scale(-.52 .52)" color="#305149"/>
+<g color="#3a6865" fill="#46726b">
+  <use xlink:href="#peak" transform="translate(481 401) scale(1.28 1.22)"/>
+  <use xlink:href="#peak" transform="translate(625 356) scale(1 .73)"/>
+  <use xlink:href="#pine" transform="translate(574 207) scale(-.72 .72)"/>
+  <use xlink:href="#pine" transform="translate(703 234) scale(-.44 .44)"/>
+  <use xlink:href="#pine" transform="translate(544 72) scale(.43)" opacity=".65"/>
+</g>
+<use xlink:href="#mist" transform="translate(298 262) scale(1.2 1.4)" fill="#f7e9c4"/>
+<use xlink:href="#mist" transform="translate(194 322) scale(1.3 1.9)" fill="#fff4d8"/>
+<path d="M133 405Q471 322 693 367T1223 320V410Z" fill="#fce9be"/>
+<path fill="#17444c" d="M943 400L1005 370L1066 359L1092 309L1109 290L1117 248L1149 217L1165 205L1174 162L1200 146V400Z"/>
+<path d="M1098 390L1123 337L1137 293L1160 278L1184 192L1200 175V286L1181 295L1150 337Z" fill="#2d615e"/>
+<g color="#173c42">
+  <use xlink:href="#pine" transform="translate(1150 230) scale(-1.7 1.7)"/>
+  <use xlink:href="#pine" transform="translate(1090 336) scale(-1.2 1.2)"/>
+  <use xlink:href="#pine" transform="translate(1148 261) scale(-.73 .73)"/>
+</g>
+<g fill="none" stroke="#ae813d" opacity=".40" stroke-width="1.2">
+  <path d="M572 314Q643 286 721 293M757 309Q867 298 976 313T1131 310M498 327Q606 298 718 309"/>
+  <path d="M1008 364Q871 380 762 348M889 360Q800 359 764 342M487 336Q613 304 738 340"/>
+</g>
+<use xlink:href="#crane" transform="translate(745 238) rotate(8) scale(1.04)"/>
+<use xlink:href="#crane" transform="translate(607 145) rotate(13) scale(.42)"/>
+<use xlink:href="#crane" transform="translate(674 125) rotate(8) scale(.25)"/>
+<path fill="url(#paper)" d="M0 0H1200V400H0Z"/>
+<g fill="#153c42" font-family="Songti SC,STSong,Noto Serif CJK SC,SimSun,serif">
+  <text x="63" y="100" font-size="30" letter-spacing="4">李白 · 梦游天姥吟留别</text>
+  <text x="56" y="229" font-size="106" letter-spacing="8" font-weight="700">洞天石扉</text>
+  <circle cx="90" cy="310" r="28" fill="#b04329"/>
+  <path d="M83 297L103 310L83 323Z" fill="#fff4d9"/>
+  <text x="139" y="321" font-family="Georgia,serif" font-size="34" letter-spacing="3">00:15</text>
+</g>
+</svg>
