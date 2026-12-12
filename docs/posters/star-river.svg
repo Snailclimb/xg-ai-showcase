@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title desc">
+<title id="title">满船清梦压星河 · 12 秒短片</title>
+<desc id="desc">插画海报。星河斜挂，白衣诗人醉卧木舟，垂下的指尖在倒影上点开一圈涟漪。</desc>
+<defs>
+  <linearGradient id="night" x2="0" y2="1">
+    <stop stop-color="#0c163e"/><stop offset=".25" stop-color="#394e8e"/>
+    <stop offset=".37" stop-color="#93c4d9"/><stop offset=".49" stop-color="#375389"/>
+    <stop offset=".72" stop-color="#101e46"/><stop offset="1" stop-color="#101635"/>
+  </linearGradient>
+  <linearGradient id="ink">
+    <stop stop-color="#09122e"/><stop offset=".27" stop-color="#101937" stop-opacity=".98"/>
+    <stop offset=".49" stop-color="#131e46" stop-opacity=".82"/><stop offset=".68" stop-color="#0c193f" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="veil">
+    <stop stop-color="#fff3ca"/><stop offset=".2" stop-color="#fae3f5" stop-opacity=".85"/>
+    <stop offset=".54" stop-color="#ada6fb" stop-opacity=".64"/><stop offset="1" stop-color="#6ea5fb" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="silk" x2=".3" y2="1">
+    <stop stop-color="#fff9e7"/><stop offset=".52" stop-color="#e3ebff"/><stop offset="1" stop-color="#8eadd8"/>
+  </linearGradient>
+  <linearGradient id="wood" x2="0" y2="1">
+    <stop stop-color="#d9975d"/><stop offset=".57" stop-color="#874b3e"/><stop offset="1" stop-color="#331f32"/>
+  </linearGradient>
+  <path id="spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#ffefbd"/>
+  <g id="dust" fill="none" stroke-linecap="round" stroke="#fff7d7">
+    <path stroke-width="1.6" d="M0 32h.1M15-27h.1M8 2h.1M34 20h.1M44-31h.1M52 8h.1M66-15h.1M73 23h.1M89-2h.1M102 17h.1M121-29h.1M133 9h.1M147 34h.1M150 3h.1M168-19h.1M185 14h.1M201-3h.1M220 31h.1M241-17h.1M252 2h.1"/>
+    <path stroke-width="3" d="M26-5h.1M58 31h.1M87-24h.1M109-5h.1M137-16h.1M174 26h.1M214 11h.1M232-26h.1"/>
+    <path stroke-width="2" stroke="#aaefff" d="M16 16h.1M49-7h.1M83 11h.1M121 32h.1M166 6h.1M192-21h.1M227-4h.1M251 22h.1"/>
+  </g>
+  <g id="galaxy">
+    <ellipse rx="427" ry="96" fill="url(#veil)" opacity=".82"/>
+    <ellipse cx="-90" cy="16" rx="296" ry="53" fill="url(#veil)" opacity=".62"/>
+    <path d="M-398 25Q-268-11-116 7T117-7Q197-36 348-30Q222-29 112 8Q55 28-62 10T-398 25" fill="#48588d" opacity=".6"/>
+    <g opacity=".8">
+      <use xlink:href="#dust" transform="translate(-362 0)"/>
+      <use xlink:href="#dust" transform="translate(-106 -2)"/>
+      <use xlink:href="#dust" transform="translate(385 -10) scale(-1 1)"/>
+      <use xlink:href="#dust" transform="translate(-284 -39) scale(1.45 .9)"/>
+      <use xlink:href="#dust" transform="translate(236 40) scale(-1.72 .72)"/>
+      <use xlink:href="#dust" transform="translate(-221 10) scale(.81 .53)"/>
+      <use xlink:href="#dust" transform="translate(-37 0) scale(1.19 -.52)"/>
+    </g>
+    <use xlink:href="#spark" x="-195" y="27"/><use xlink:href="#spark" x="-94" y="-18"/>
+    <use xlink:href="#spark" x="14" y="17"/><use xlink:href="#spark" x="163" y="-42"/>
+  </g>
+  <g id="boat">
+    <path fill="#15203b" stroke="#d7b382" stroke-width="2" d="M592 177Q631 201 685 201Q848 217 1079 196Q1124 190 1151 140Q1139 212 1067 263Q911 281 706 264Q650 253 592 177Z"/>
+    <path fill="#794840" d="M624 200Q804 214 1034 200L1110 188L1080 214L667 229Z"/>
+    <!-- Raised knee, folded robe and the two shoes. -->
+    <path fill="#172337" d="M655 209Q638 187 643 174Q655 174 668 193L699 202L681 220Z"/>
+    <path fill="url(#silk)" d="M668 194Q735 187 775 146Q800 116 816 128Q843 151 861 176L929 180L915 216L667 209Z"/>
+    <path fill="#7695c4" d="M684 202Q739 195 798 137Q772 173 742 192L796 166L819 134L814 181L839 159L859 181L868 177L851 209Z"/>
+    <path fill="#c6d6ed" d="M720 201Q755 186 801 141L772 186L823 167L791 202Z"/>
+    <path fill="#344365" d="M1018 196L1062 159L1110 171L1102 201Z"/>
+    <!-- Hair, ribbon, face and collar. -->
+    <path fill="#101528" d="M1023 160Q1036 113 1071 129Q1083 111 1095 127Q1101 140 1080 143Q1085 161 1067 174Q1072 189 1109 169Q1090 191 1054 184L1030 178Z"/>
+    <path fill="#ffdbb3" d="M1001 171L1021 157L1027 145L1032 146L1043 134Q1056 134 1059 150Q1058 173 1033 174L1017 186Z"/>
+    <path fill="#1e2339" d="M1027 158Q1035 167 1042 165Q1029 179 1016 173L1009 181L1017 168Z"/>
+    <path d="M1036 146l5 3M1045 136q12 5 13 17" stroke="#503747" fill="none" stroke-width="2"/>
+    <path d="M1067 127l15 11" stroke="#e2b46c" stroke-width="3"/>
+    <path fill="url(#silk)" d="M722 212Q762 193 819 183Q843 180 864 169L908 174Q962 144 1010 159L1036 174L1014 211Q874 231 722 212Z"/>
+    <path fill="#849ec6" d="M772 209L863 175L842 194L904 178L878 203L963 169L935 202L986 185L1007 215Z"/>
+    <path fill="none" stroke="#fff6df" stroke-width="3" d="M806 195L855 178M920 176Q965 154 1000 161M998 163L1029 187"/>
+    <path fill="#415884" d="M885 174L897 171L908 217L883 216L893 205Z"/>
+    <path d="M887 172L896 206L893 217" stroke="#f2bf83" stroke-width="2" fill="none"/>
+    <!-- Pale celadon flask. -->
+    <path d="M1082 182q12-12 12 2t-13 9" stroke="#86bab7" stroke-width="3" fill="none"/>
+    <path fill="#a4d3cb" d="M1070 166H1082L1080 177Q1097 198 1078 198Q1057 201 1060 184L1055 177L1068 181L1072 176Z"/>
+    <path d="M1069 166H1083M1068 185L1066 190" stroke="#f7eed6" stroke-width="3"/>
+    <!-- Curved gunwale and wooden strakes. -->
+    <path fill="url(#wood)" stroke="#efc284" stroke-width="2" d="M593 177Q705 231 1058 198Q1110 192 1151 140Q1131 227 1066 259Q871 276 706 261Q627 237 593 177Z"/>
+    <path fill="#301f31" d="M630 205Q705 247 1022 220L1082 212Q1126 192 1141 166Q1108 226 1044 229Q786 249 669 226ZM672 242Q843 267 1071 242L1119 209L1072 254Q753 280 672 242Z"/>
+    <path stroke="#dc9861" fill="none" stroke-width="2" d="M694 209L723 261M807 215L820 266M1040 208L1024 261M1112 184L1080 249"/>
+    <path fill="url(#silk)" d="M928 191Q868 183 824 197Q783 197 774 220L751 260L789 266L815 236Q827 215 882 211Z"/>
+    <path fill="#7488b0" d="M766 261L791 210L786 242L819 205L797 246L787 264Z"/>
+    <!-- The sleeve hangs over the near side, down to the ripple. -->
+    <path fill="url(#silk)" d="M1028 174Q994 154 962 187L914 216Q942 223 950 243L980 269Q1024 243 1030 206Q1035 185 1028 174Z"/>
+    <path fill="#7896bf" d="M1018 180Q996 196 988 236Q981 256 973 258Q1000 253 1018 180M1004 180Q962 197 955 219Q963 198 941 208Q972 181 1004 180Z"/>
+    <path fill="#374b74" d="M912 218Q923 203 945 220L965 254L979 268L926 233Z"/>
+    <path fill="#ffdbb3" d="M935 211Q950 211 945 226L927 248L922 266L917 278L914 277L916 261L910 273L907 271L911 250Q916 235 935 211Z"/>
+  </g>
+</defs>
+<path fill="url(#night)" d="M0 0H1200V400H0Z"/>
+<use xlink:href="#galaxy" transform="translate(823 54) rotate(-23)"/>
+<path fill="#2c4273" opacity=".65" d="M290 142L538 77L576 98L610 92L688 121L716 118L784 143L941 153L1054 112L1083 118L1164 68L1200 84V169H290Z"/>
+<path fill="#162952" d="M834 160Q1004 160 1106 128L1165 119L1200 100V164ZM310 159L500 116L574 120L630 135L667 131L755 151L830 160Z"/>
+<path fill="#c0dae8" opacity=".48" d="M318 149Q685 140 815 160L1199 143L1102 160L1200 164Q685 179 318 149Z"/>
+<use xlink:href="#galaxy" transform="translate(774 344) rotate(-19) scale(1.5 .78)" opacity=".76"/>
+<g opacity=".55">
+  <use xlink:href="#dust" x="365" y="58"/><use xlink:href="#dust" x="948" y="54"/>
+  <use xlink:href="#dust" x="997" y="341"/><use xlink:href="#dust" x="244" y="333"/>
+</g>
+<path fill="url(#ink)" d="M0 0H1200V400H0Z"/>
+<g opacity=".7">
+  <use xlink:href="#dust" x="276" y="67"/><use xlink:href="#dust" x="354" y="298"/>
+</g>
+<g fill="none" stroke="#9ed9fa" opacity=".63">
+  <path d="M512 352Q661 279 862 273M472 385Q653 289 829 277M558 346Q641 305 686 297M861 269L412 299M676 258L540 261M1088 283H1176M1038 316L1200 309M530 181H679M1098 179H1176"/>
+</g>
+<use xlink:href="#boat" transform="translate(0 492) scale(1 -.79)" opacity=".4"/>
+<use xlink:href="#boat"/>
+<ellipse cx="916" cy="278" rx="135" ry="19" fill="url(#veil)" opacity=".4"/>
+<g stroke="#ffeec1" fill="none">
+  <ellipse cx="916" cy="278" rx="32" ry="4" stroke-width="1.6"/>
+  <ellipse cx="916" cy="278" rx="60" ry="8"/>
+  <path d="M837 270A101 13 0 1 0 1006 272M984 294Q1099 294 1168 260M686 272Q814 284 913 265"/>
+</g>
+<g fill="none" stroke="#80b3e5" stroke-width="2" opacity=".7">
+  <path d="M684 310H742M760 324L954 321M894 325H1029M1052 319H1130M938 356L1071 361M801 353H885M726 287H836"/>
+</g>
+<use xlink:href="#spark" x="1118" y="72"/><use xlink:href="#spark" x="916" y="278"/>
+<use xlink:href="#spark" x="735" y="335"/><use xlink:href="#spark" x="554" y="92"/>
+<g fill="#fff1cf" font-family="Songti SC,STSong,Noto Serif CJK SC,SimSun,serif">
+  <text x="63" y="100" font-size="30" letter-spacing="4">题龙阳县青草湖</text>
+  <text x="56" y="229" font-size="69" letter-spacing="4" font-weight="700">满船清梦压星河</text>
+  <circle cx="90" cy="310" r="28" fill="#f6bf79"/>
+  <path d="M83 297L103 310L83 323Z" fill="#111e43"/>
+  <text x="139" y="321" font-family="Georgia,serif" font-size="34" letter-spacing="3">00:12</text>
+</g>
+</svg>

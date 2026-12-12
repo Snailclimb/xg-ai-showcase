@@ -4,7 +4,7 @@
 
 Codex · 2026 年 12 月 12 日 · 15 秒 · 3840 × 2160 · 24 帧/秒
 
-[在抖音观看成片 ↗](https://www.douyin.com/video/7718240599542943011) · [中文分镜](../../prompt.txt) · [10 条生图提示词](image-prompts.txt)
+[在抖音观看成片 ↗](https://www.douyin.com/video/7718240599542943011) · [中文分镜](../../prompt.txt) · [10 条生图提示词](image-prompts.txt) · [工程源码](source/)
 
 ## 从鲸群到大鹏
 

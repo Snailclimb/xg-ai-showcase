@@ -6,12 +6,17 @@
     "kunpeng": [
       {"label": "4K 原片", "source": "original.mp4", "asset": "films/kunpeng-gpt-6.3-astra.mp4"},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/kunpeng-gpt-6.3-astra.zip"},
-      {"label": "10 张原图", "source": "layers.zip", "asset": "assets/kunpeng-layers.zip"}
+      {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/kunpeng-gpt-6.3-astra-assets.zip"}
     ],
     "tianmu": [
       {"label": "高清原片", "source": "original.mp4", "asset": "films/tianmu-gpt-6.3-astra.mp4"},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/tianmu-gpt-6.3-astra.zip"},
-      {"label": "7 张原图", "source": "layers.zip", "asset": "assets/tianmu-layers.zip"}
+      {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/tianmu-gpt-6.3-astra-assets.zip"}
+    ],
+    "star-river": [
+      {"label": "4K 原片", "source": "original.mp4", "asset": "films/star-river-gpt-6.3-astra.mp4"},
+      {"label": "完整工程", "source": "v2.zip", "asset": "projects/star-river-gpt-6.3-astra.zip"},
+      {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/star-river-gpt-6.3-astra-assets.zip"}
     ],
     "navigator-station": [
       {"label": "对比视频", "source": "comparison.mp4", "asset": "films/navigator-comparison.mp4"},

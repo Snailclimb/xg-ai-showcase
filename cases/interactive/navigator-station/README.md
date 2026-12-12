@@ -10,10 +10,10 @@
 
 <!-- showcase:navigator-station -->
 
-| 模型 | 离线单文件 |
-| --- | --- |
-| GPT-6.2 Astra | [HTML · 594 KiB](demos/gpt-6.2-astra.html) |
-| GPT-6.3 Astra | [HTML · 611 KiB](demos/gpt-6.3-astra.html) |
+| 模型 | 离线单文件 | 工程源码 |
+| --- | --- | --- |
+| GPT-6.2 Astra | [HTML · 594 KiB](demos/gpt-6.2-astra.html) | [查看源码](runs/gpt-6.2-astra/source/) |
+| GPT-6.3 Astra | [HTML · 611 KiB](demos/gpt-6.3-astra.html) | [查看源码](runs/gpt-6.3-astra/source/) |
 
 <!-- /showcase -->
 

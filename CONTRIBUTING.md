@@ -6,7 +6,7 @@
 2. **模型**。写明客户端、模型名称和关键设置。
 3. **最终效果**。挑一个画面细节来写，比如“镜头拉远，鲸鱼还没有鲲的瞳孔大”。
 
-仓库收录提示词、说明、代码、轻量 SVG 海报和可离线运行的单文件展品。高清原片、图层和制作工程包放在 GitHub Releases。投稿时请先保留这些大文件，注明大小和可分享的范围。提交前核对[复用范围](REUSE.md)，去除本机路径、账号信息和密钥。
+仓库收录提示词、说明、代码、轻量 SVG 海报和可离线运行的单文件展品。高清原片、运行素材和带素材的完整工程包放在 GitHub Releases。投稿时请先保留这些大文件，注明大小和可分享的范围。提交前核对[复用范围](REUSE.md)，去除本机路径、账号信息和密钥。
 
 ## 给已有题目添加作品
 
@@ -33,13 +33,20 @@
 
 ## 新增一道视频题
 
-在 `cases/video/<题目标识>/` 添加 `case.json`、`prompt.txt` 和面向读者的 `README.md`。参照[开放题](cases/video/star-river/case.json)填写标题、原作、时长和画面设想。只提供完整提示词时删去 `short`。没有收录成片的题目会显示为开放题。新增题目后，给首页补一个入口。
+在 `cases/video/<题目标识>/` 添加 `case.json`、`prompt.txt` 和面向读者的 `README.md`。参照[《满船清梦压星河》的配置](cases/video/star-river/case.json)填写标题、原作、时长和画面设想。只提供完整提示词时删去 `short`。没有收录成片的题目会显示为开放题。新增题目后，给首页补一个入口。
 
 ## 新增互动展品
 
 参考[领航员号](cases/interactive/navigator-station/case.json)，每个版本在 `demos` 中注明模型和相对路径。HTML 放在该案例的 `demos/` 下，文件名带上模型版本。确认断网可打开、无外部脚本和私人凭据，保留依赖的许可声明，更新 [SHA256SUMS](SHA256SUMS)。
 
 在首页和题目页的对应位置添加 `<!-- showcase:题目标识 -->` 和 `<!-- /showcase -->`，中间的表格和下载入口由 `python3 scripts/build.py --sync-links` 生成。原片、素材与工程的登记方法见[附件说明](DOWNLOADS.md#releases)。
+
+## 分享工程源码
+
+将源码、依赖配置、编译脚本和必要的第三方许可放在 `runs/<模型标识>/source/`。用一份简短的 README 说明构建环境、运行命令和主程序的位置。保留模型生成的原始目录结构，注明影响复现的调整。
+
+- 视频工程可以参考[鲲鹏](cases/video/kunpeng/runs/gpt-6.3-astra/source/)。清点渲染脚本实际读取的素材，按原路径准备[运行素材包](DOWNLOADS.md#releases)，用一份没有素材的副本验证恢复和渲染。
+- 交互展品可以参考[领航员号](cases/interactive/navigator-station/runs/gpt-6.3-astra/source/)。在 `case.json` 对应的 `demos` 条目里填写 `run`，值与模型目录名相同，重新同步首页的源码入口。
 
 ## 本地预览与检查
 

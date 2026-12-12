@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import tempfile
 from urllib.parse import quote, urlsplit
 import zipfile
 
@@ -22,6 +23,13 @@ def read(path):
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def sha256(stream):
+    sha = hashlib.sha256()
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        sha.update(block)
+    return sha.hexdigest()
 
 
 def local(base, name):
@@ -78,11 +86,8 @@ class Media:
         rel = file.relative_to(ROOT).as_posix()
         require(not required or rel in self.checksums, f"No SHA-256 for {rel}")
         if rel in self.checksums and file not in self.files:
-            sha = hashlib.sha256()
             with file.open("rb") as stream:
-                for block in iter(lambda: stream.read(1024 * 1024), b""):
-                    sha.update(block)
-            require(sha.hexdigest() == self.checksums[rel], f"Checksum mismatch: {rel}")
+                require(sha256(stream) == self.checksums[rel], f"Checksum mismatch: {rel}")
 
     def resolve(self, directory, name, *, release=False):
         require(isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9_./-]+", name)
@@ -99,6 +104,59 @@ class Media:
         self.verify(file, required=release)
         self.files.add(file)
         return rel
+
+
+def runtime_manifest(slug, entry):
+    """The same allowlist controls both staging a Release and restoring an engine's inputs."""
+    run = entry["run"]
+    require(re.fullmatch(r"[a-z0-9-]+", slug) and re.fullmatch(r"[a-z0-9][a-z0-9.-]*", run)
+            and re.fullmatch(r"assets/[\w.-]+\.zip", entry["asset"])
+            and re.fullmatch(r"[\w-][\w.-]*\.zip", entry["source"]), "Invalid asset pack")
+    folder = ROOT / "cases/video" / slug / "runs" / run / "source"
+    require(folder.resolve() == folder, f"Unsafe source directory: {folder}")
+    files = json.loads(read(ROOT / local(folder, "assets.json")))
+    require(isinstance(files, dict) and files, f"{slug}: empty asset manifest")
+    for name, digest in files.items():
+        require(re.fullmatch(r"(?:[\w-]+/)*[\w-][\w.-]*\.(png|wav)", name)
+                and re.fullmatch("[a-f0-9]{64}", digest), f"Invalid asset: {name}")
+    return folder, files
+
+
+def verify_runtime(archive, files):
+    require(sorted(archive.namelist()) == sorted(files), "ZIP entries differ from assets.json")
+    require(sum(item.file_size for item in archive.infolist()) < 2**31, "Unpacked assets exceed 2 GiB")
+    for info in archive.infolist():
+        mode = (info.external_attr >> 16) & 0o170000
+        require(mode in (0, 0o100000), f"Invalid member: {info.filename}")
+        with archive.open(info) as stream:
+            require(sha256(stream) == files[info.filename], f"Bad asset hash: {info.filename}")
+
+
+def pack_assets(settings, slug):
+    entries = [e for e in settings["releases"].get(slug, []) if e["asset"].startswith("assets/")]
+    require(entries, f"No runtime pack for {slug}")
+    for entry in entries:
+        folder, files = runtime_manifest(slug, entry)
+        target = ROOT / "downloads" / slug / entry["source"]
+        require(target.resolve() == target, f"Unsafe output: {target}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+            path = Path(temp) / target.name
+            with zipfile.ZipFile(path, "w") as archive:
+                for name in sorted(files):
+                    src = folder / name
+                    require(src.resolve() == src and src.is_file(), f"Missing or unsafe: {src}")
+                    # Fixed metadata and stored PNG/WAV bytes produce a stable archive hash.
+                    info = zipfile.ZipInfo(name)
+                    info.create_system, info.external_attr = 3, 0o100644 << 16
+                    with src.open("rb") as data, archive.open(info, "w") as destination:
+                        shutil.copyfileobj(data, destination)
+            with zipfile.ZipFile(path) as archive:
+                verify_runtime(archive, files)
+            with path.open("rb") as stream:
+                digest = sha256(stream)
+            path.replace(target)
+        print(f"{digest}  {target.relative_to(ROOT).as_posix()}")
 
 
 def load_downloads(settings, cases, resources, selected):
@@ -121,6 +179,11 @@ def load_downloads(settings, cases, resources, selected):
             require(path.relative_to(ROOT).as_posix() in resources.checksums,
                     f"Missing SHA-256 for {name}")
             url = resources.resolve(path.parent, name, release=True)
+            if asset.startswith("assets/"):
+                _, files = runtime_manifest(slug, entry)
+                if path in resources.files:
+                    with zipfile.ZipFile(path) as archive:
+                        verify_runtime(archive, files)
             if not url and entry.get("published"):
                 url = f"https://github.com/{repo}/releases/download/{asset}"
             if url:
@@ -157,6 +220,9 @@ def load_cases(resources, selected=None):
                 require(demo["model"].strip() and re.fullmatch(r"demos/[\w.-]+\.html", demo["file"]),
                         f"{meta}: invalid demo")
                 demo["file"] = local(case_dir, demo["file"])
+                if "run" in demo:
+                    require(re.fullmatch(r"[a-z0-9][a-z0-9.-]*", demo["run"]), "Invalid demo run")
+                    local(case_dir, f"runs/{demo['run']}/source/README.md")
                 file = ROOT / demo["file"]
                 resources.verify(file, required=True)
                 demo["kb"] = round(file.stat().st_size / 1024)
@@ -228,17 +294,27 @@ def render(cases, include_projects):
     return template.replace("<!--CATALOG-->", content.replace("<", r"\u003c")) + "\n"
 
 
+def markdown_files():
+    # A local npm install can add thousands of third-party Markdown files.
+    for folder, directories, names in os.walk(ROOT):
+        skip = {".git", "node_modules", "dist-wall", ".vite-cache", ".cache"}
+        if Path(folder) == ROOT:
+            skip.update({"dist", "downloads", "assets", "covers"})
+        directories[:] = [d for d in directories if d not in skip]
+        yield from (Path(folder) / name for name in names if name.endswith(".md"))
+
+
 def check_links():
     count = 0
-    for path in ROOT.rglob("*.md"):
-        if path.relative_to(ROOT).parts[0] in {".git", "dist", "downloads", "assets", "covers"}:
-            continue
+    for path in markdown_files():
         body = re.sub(r"\x60{3}.*?\x60{3}", "", read(path), flags=re.S)
         for href in re.findall(r"\]\(([^)]+)\)", body):
             if href.startswith(("https://", "http://", "#")):
                 continue
             name, _, anchor = href.partition("#")
             dest = (path.parent / name).resolve()
+            if name.endswith("/"):
+                dest = (dest / "README.md").resolve()
             require(dest.is_relative_to(ROOT) and dest.is_file(), f"{path.name}: broken {href}")
             if anchor:
                 require('id="' + anchor + '"' in read(dest), f"{path.name}: missing #{anchor}")
@@ -322,13 +398,20 @@ def sync_links(cases, pages_url):
             lines = [marker]
             if case.get("demos"):
                 online = " 在线体验 |" if pages_url else ""
-                lines.extend(["", f"| 模型 |{online} 离线单文件 |",
-                              "| --- |" + (" --- |" if pages_url else "") + " --- |"])
+                sources = any("run" in d for d in case["demos"])
+                heading = f"| 模型 |{online} 离线单文件 |" + (" 工程源码 |" if sources else "")
+                lines.extend(["", heading, "|" + " --- |" * (heading.count("|") - 1)])
                 for demo in case["demos"]:
                     file = demo["file"]
                     href = (ROOT / file).relative_to(path.parent).as_posix()
                     launch = f" [打开 3D]({pages_url}/{file}) |" if pages_url else ""
-                    lines.append(f"| {demo['model']} |{launch} [HTML · {demo['kb']} KiB]({href}) |")
+                    row = f"| {demo['model']} |{launch} [HTML · {demo['kb']} KiB]({href}) |"
+                    if "run" in demo:
+                        source = folder / "runs" / demo["run"] / "source"
+                        row += f" [查看源码]({source.relative_to(path.parent).as_posix()}/) |"
+                    elif sources:
+                        row += " — |"
+                    lines.append(row)
             links = [f"[{item['label']}]({item['url']})" for item in case.get("downloads", [])]
             if links:
                 lines.extend(["", "**下载**　" + " · ".join(links)])
@@ -369,12 +452,16 @@ def main():
     mode.add_argument("--check", action="store_true", help="validate metadata and available files only")
     mode.add_argument("--pages", action="store_true", help="build a public reader without private media")
     mode.add_argument("--releases", action="store_true", help="stage release attachments locally")
+    mode.add_argument("--pack-assets", action="store_true", help="package the verified inputs of --case")
     mode.add_argument("--sync-links", action="store_true", help="refresh published links in READMEs")
     parser.add_argument("--case", help="only include a named case in the ZIP or checks")
     parser.add_argument("--require-media", action="store_true", help="require all local media")
     args = parser.parse_args()
-    require(not args.case or args.pack or args.check, "Use --case with --check or --pack")
     settings = json.loads(read(ROOT / "media.json"))
+    if args.pack_assets:
+        require(args.case, "Use --pack-assets with --case")
+        return pack_assets(settings, args.case)
+    require(not args.case or args.pack or args.check, "Use --case with --check, --pack or --pack-assets")
     public = args.pages or args.sync_links
     require(not (public and args.require_media), "Public builds never use local media")
     base = public_base(os.getenv("XG_MEDIA_BASE_URL", settings["base_url"]))
@@ -406,6 +493,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, KeyError, OSError) as exc:
+    except (ValueError, KeyError, OSError, zipfile.BadZipFile) as exc:
         print("Build failed:", exc, file=sys.stderr)
         sys.exit(1)

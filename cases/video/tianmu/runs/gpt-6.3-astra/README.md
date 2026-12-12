@@ -4,7 +4,7 @@
 
 Codex · 2026 年 12 月 12 日 · 15 秒 · 2268 × 1080 · 24 帧/秒
 
-[在抖音观看成片 ↗](https://www.douyin.com/video/7718273716618038538) · [中文分镜](../../prompt.txt) · [7 条生图提示词](image-prompts.json)
+[在抖音观看成片 ↗](https://www.douyin.com/video/7718273716618038538) · [中文分镜](../../prompt.txt) · [7 条生图提示词](image-prompts.json) · [工程源码](source/)
 
 ## 成片里的最后 5 秒
 

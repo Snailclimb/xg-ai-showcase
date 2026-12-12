@@ -65,6 +65,8 @@ blockquote { font:600 clamp(24px,2.4vw,40px)/1.7 var(--song); letter-spacing:.08
 #focus { line-height:1.9; color:#4e514b; margin:18px 0 0 }
 aside { min-height:0; border:1px solid var(--rule); display:grid; grid-template-rows:auto 1fr auto; background:#fffefa; position:relative; border-radius:7px }
 .tabs { padding:0 6%; gap:clamp(18px,2vw,34px); border-bottom:1px solid #e8e7df }
+.tabs:has(> button:nth-child(4)) { justify-content:space-between; gap:6px; padding-inline:4% }
+@media (max-width:350px) { .tabs:has(> button:nth-child(4)) button { font-size:13px } }
 .tabs button { padding:20px 0 17px; color:var(--sub); border-bottom:2px solid transparent; font-size:15px }
 .tabs button[aria-pressed=true] { color:var(--ink); font-weight:600; border-color:var(--accent) }
 #paper { min-height:0; height:0; min-height:100%; overflow:auto; padding:0 6%; scrollbar-width:thin; scrollbar-color:#d5d3c7 transparent; line-height:1.9; overflow-wrap:anywhere }

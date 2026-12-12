@@ -1,19 +1,19 @@
 <h1 align="center">XG AI Showcase</h1>
 
-<p align="center"><strong>AI 实测作品集</strong> · 看成片，玩 3D，复制原始提示词</p>
+<p align="center"><strong>AI 实测作品集</strong> · 看成片，玩 3D，读提示词和源码</p>
 
 <p align="center">
   <a href="#films">看短片</a> · <a href="#interactive">互动 3D</a> · <a href="#try">换你来拍</a> · <a href="#reader">离线体验</a> · <a href="DOWNLOADS.md">成片与工程</a>
 </p>
 <a id="films"></a>
 
-## 庄子的鲲，李白的仙界
+## 鲲鹏、仙界和一船星河
 
-两部短片各 15 秒，都用 Codex 里的 **GPT-6.3 Astra（Ultra）** 制作。点击插画海报，在抖音看成片。
+三部短片都用 Codex 里的 **GPT-6.3 Astra** 制作。前两部各 15 秒，使用 Ultra 档。《满船清梦压星河》用 12 秒把湖上的小舟送进了银河。点击插画海报，在抖音看成片。
 
 [![《北冥有鱼，鲲化为鹏》插画海报，七头鲸鱼游过一只金色巨眼。点击观看成片。](docs/posters/kunpeng.svg)][kunpeng-video]
 
-**[▶ 看成片][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [详情](cases/video/kunpeng/README.md)
+**[▶ 看成片][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [工程源码](cases/video/kunpeng/runs/gpt-6.3-astra/source/) · [详情](cases/video/kunpeng/README.md)
 
 <!-- showcase:kunpeng -->
 <!-- /showcase -->
@@ -34,7 +34,7 @@
 
 [![《洞天石扉，訇然中开》插画海报，仙鹤飞过日月同天的云海。点击观看成片。](docs/posters/tianmu.svg)][tianmu-video]
 
-**[▶ 看成片][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [详情](cases/video/tianmu/README.md)
+**[▶ 看成片][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [工程源码](cases/video/tianmu/runs/gpt-6.3-astra/source/) · [详情](cases/video/tianmu/README.md)
 
 <!-- showcase:tianmu -->
 <!-- /showcase -->
@@ -54,6 +54,26 @@
 
 </details>
 
+---
+
+[![《满船清梦压星河》插画海报，白衣诗人醉卧木舟，指尖轻触水面。点击观看 12 秒成片。](docs/posters/star-river.svg)][star-river-video]
+
+**[▶ 看成片 · 12 秒][star-river-video]** · [分镜](cases/video/star-river/prompt.txt) · [3 条生图提示词](cases/video/star-river/runs/gpt-6.3-astra/image-prompts.json) · [工程源码](cases/video/star-river/runs/gpt-6.3-astra/source/) · [详情](cases/video/star-river/README.md)
+
+<!-- showcase:star-river -->
+<!-- /showcase -->
+
+**镜头转了 180 度，船头怎么还朝右？** 留意第 7 秒。木舟和倒影都离开了画面，只有银河还在转。等船再出现，船底已经拖出两道星痕。
+
+<details>
+<summary>看从湖面转入星河的分镜原文</summary>
+
+> 镜头缓慢旋转180度，<br>
+> 在旋转过程中，水中的银河逐渐变成真实的浩瀚星河，<br>
+> 湖面与天空的界限悄然消失。
+
+</details>
+
 <a id="interactive"></a>
 
 ## 按下空格，点燃木星
@@ -68,10 +88,10 @@
 
 <!-- showcase:navigator-station -->
 
-| 模型 | 离线单文件 |
-| --- | --- |
-| GPT-6.2 Astra | [HTML · 594 KiB](cases/interactive/navigator-station/demos/gpt-6.2-astra.html) |
-| GPT-6.3 Astra | [HTML · 611 KiB](cases/interactive/navigator-station/demos/gpt-6.3-astra.html) |
+| 模型 | 离线单文件 | 工程源码 |
+| --- | --- | --- |
+| GPT-6.2 Astra | [HTML · 594 KiB](cases/interactive/navigator-station/demos/gpt-6.2-astra.html) | [查看源码](cases/interactive/navigator-station/runs/gpt-6.2-astra/source/) |
+| GPT-6.3 Astra | [HTML · 611 KiB](cases/interactive/navigator-station/demos/gpt-6.3-astra.html) | [查看源码](cases/interactive/navigator-station/runs/gpt-6.3-astra/source/) |
 
 <!-- /showcase -->
 
@@ -86,18 +106,18 @@
 
 <a id="try"></a>
 
-## 换你来拍 · 满船清梦压星河
+## 换你来拍
 
-只用两行提示词，试试让模型自己安排镜头。
+把《满船清梦压星河》的分镜缩到两行，试试让模型自己安排镜头。
 
 ```text
 将中国古诗“醉后不知天在水，满船清梦压星河”
 拍摄成一段12秒的东方浪漫主义电影。
 ```
 
-同一句诗还有一份[12 秒分镜](cases/video/star-river/prompt.txt)。诗人的指尖碰到湖面，涟漪荡开。镜头缓缓转过 180 度，小舟还是原来的朝向，船底已经划过了银河。
+如果不指定镜头旋转，你的模型会怎么把小舟从湖面送进银河？
 
-[简短版](cases/video/star-river/short.txt) · [题目详情](cases/video/star-river/README.md) · [22 个选题](IDEAS.md) · **[投稿](CONTRIBUTING.md)**
+[简短版](cases/video/star-river/short.txt) · [完整分镜](cases/video/star-river/prompt.txt) · [22 个选题](IDEAS.md) · **[投稿](CONTRIBUTING.md)**
 
 <a id="reader"></a>
 
@@ -111,10 +131,13 @@ python3 scripts/build.py
 
 双击生成的 `index.html`。选“领航员号”可以直接打开两个版本，选短片可以逐段看分镜、复制生图提示词。观看抖音视频需要联网。
 
-克隆仓库就能拿到提示词、代码、插画海报和两份 3D 展品。原片、制作工程和图层包会单独放在 GitHub Releases，发布后可以在作品下方按需下载。
+**想改一处镜头？** 打开鲲鹏的 [film.metal](cases/video/kunpeng/runs/gpt-6.3-astra/source/film.metal)，看看巨鲲如何跃出水面。三部短片的源码随仓库提供，重新渲染需要另取[运行素材](DOWNLOADS.md#runtime)。两版空间站的模型、纹理和声音都由代码生成，安装依赖就能构建。
+
+高清原片、运行素材和带素材的完整工程会单独放在 GitHub Releases，发布后可在作品下方按需下载。
 
 [分享你的作品](CONTRIBUTING.md) · [下载与运行说明](DOWNLOADS.md) · [复用说明](REUSE.md)
 
 [kunpeng-video]: https://www.douyin.com/video/7718240599542943011
 [tianmu-video]: https://www.douyin.com/video/7718273716618038538
+[star-river-video]: https://www.douyin.com/video/7718410184229408026
 [station-video]: https://www.douyin.com/video/7718309470262037795

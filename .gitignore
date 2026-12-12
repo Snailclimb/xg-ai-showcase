@@ -42,3 +42,19 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+# 案例工程的依赖、编译产物和临时预览
+node_modules/
+dist-wall/
+.vite-cache/
+**/.cache/vite/
+*.tsbuildinfo
+/cases/video/*/runs/*/source/film
+/cases/video/*/runs/*/source/render
+/cases/video/*/runs/*/source/previews/
+/cases/video/*/runs/*/source/score
+/cases/video/*/runs/*/source/audio/score
+/cases/video/*/runs/*/source/bolt/flash
+/cases/video/*/runs/*/source/build/
+/cases/video/*/runs/*/source/test/
+/cases/video/*/runs/*/source/sound/lake

@@ -1,0 +1,16 @@
+{
+  "model": "GPT-6.3 Astra",
+  "client": "Codex",
+  "date": "2026-12-12",
+  "resolution": "3840 × 2160",
+  "douyin_url": "https://www.douyin.com/video/7718410184229408026",
+  "cover": "cover.png",
+  "tools": ["ImageGen", "Metal", "C++"],
+  "versions": [
+    {"name": "初版", "file": "v1.mp4", "project": "star-river/v1.zip"},
+    {"name": "优化版", "file": "v2.mp4", "project": "star-river/v2.zip"}
+  ],
+  "compare": {"file": "compare.mp4", "start": 0, "end": 12},
+  "materials": "image-prompts.json",
+  "description": "诗人的指尖碰到湖面，镜头跟着涟漪转过半圈。小舟和倒影先后离开画面，星河一直都在。等小舟回来，船头依然朝右，船底拖出两道星痕。"
+}

@@ -4,7 +4,7 @@
 
 > 青冥浩荡不见底，日月照耀金银台。——李白《梦游天姥吟留别》
 
-[在抖音观看成片 ↗](https://www.douyin.com/video/7718273716618038538) · [15 秒分镜提示词](prompt.txt) · [7 条生图提示词](runs/gpt-6.3-astra/image-prompts.json)
+[在抖音观看成片 ↗](https://www.douyin.com/video/7718273716618038538) · [15 秒分镜提示词](prompt.txt) · [7 条生图提示词](runs/gpt-6.3-astra/image-prompts.json) · [工程源码](runs/gpt-6.3-astra/source/)
 
 分镜里有一句话决定了镜头的位置。
 
