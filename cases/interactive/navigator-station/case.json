@@ -3,7 +3,6 @@
   "title": "领航员号国际空间站",
   "source": "《流浪地球》",
   "nav": "领航员号",
-  "douyin_url": "https://www.douyin.com/video/7718309470262037795",
   "video_label": "上方 GPT-6.2 Astra · 下方 GPT-6.3 Astra",
   "demos": [
     {"model": "GPT-6.2 Astra", "file": "demos/gpt-6.2-astra.html", "run": "gpt-6.2-astra"},

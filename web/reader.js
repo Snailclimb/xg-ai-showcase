@@ -88,12 +88,10 @@ function playVersion(index, first = false) {
 
 function showPoster(url) {
   screenBox.className = "poster";
-  const a = link(screenBox, "", url);
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
+  const a = link(screenBox, "", url, true);
   const img = add(a, "img");
   img.src = scene.poster;
-  img.alt = "在抖音观看《" + scene.title + "》";
+  img.alt = "下载《" + scene.title + "》MP4";
 }
 
 function showOutputs() {
@@ -131,11 +129,18 @@ function populatePlayer() {
   versions.replaceChildren();
   screenBox.replaceChildren();
   screenBox.className = "";
-  const douyin = get("douyin");
-  const videoUrl = scene.kind === "interactive" ? scene.douyin_url : run?.douyin_url;
-  douyin.hidden = !videoUrl;
-  if (videoUrl) douyin.href = videoUrl;
-  else douyin.removeAttribute("href");
+  const film = get("film");
+  const videoUrl = scene.film?.url;
+  film.hidden = !videoUrl;
+  if (videoUrl) {
+    film.href = videoUrl;
+    film.download = videoUrl.split("/").at(-1);
+    film.textContent = "↓ 下载 " + scene.film.label;
+  } else {
+    film.removeAttribute("href");
+    film.removeAttribute("download");
+    film.textContent = "";
+  }
   showOutputs();
   if (scene.poster && videoUrl && !run?.versions.some(v => v.file)) {
     showPoster(videoUrl);
@@ -154,7 +159,7 @@ function populatePlayer() {
   if (!available.length) {
     screenBox.className = "question";
     screenBox.style.setProperty("--ratio", "2.1");
-    const label = run?.douyin_url ? "短片 · " + scene.duration + " 秒" : "成片效果 · 文字版";
+    const label = videoUrl ? "短片 · " + scene.duration + " 秒" : "成片效果 · 文字版";
     add(screenBox, "small", run ? label : "画面设想");
     add(screenBox, "blockquote", (scene.quote || scene.title).replace("，", "，\n"));
     get("focus").textContent = run?.description || scene.focus;
@@ -299,7 +304,7 @@ function showCase() {
   get("name").textContent = scene.title;
   const interactive = scene.kind === "interactive";
   get("credit").textContent = scene.source + "  ·  " + (interactive
-    ? "互动 3D" + (scene.douyin_url || scene.demos?.length ? "" : "  ·  仅收录提示词")
+    ? "互动 3D" + (scene.film || scene.demos?.length ? "" : "  ·  仅收录提示词")
     : scene.duration + " 秒" + (run ? "" : "  ·  开放题"));
   get("collection").textContent = interactive ? "互动 3D" : "当古诗文有了画面";
   const model = get("model");
@@ -311,7 +316,7 @@ function showCase() {
     scene.runs.forEach((r, i) => { add(select, "option", label(r) + " · " + r.date).value = i; });
     select.onchange = () => { run = scene.runs[select.value]; populatePlayer(); tabs(); };
   } else if (run) model.textContent = label(run);
-  else if (interactive && scene.douyin_url) model.textContent = scene.video_label || "";
+  else if (interactive && scene.film) model.textContent = scene.video_label || "";
   populatePlayer();
   tabs();
   const next = cases[(cases.indexOf(scene) + 1) % cases.length];

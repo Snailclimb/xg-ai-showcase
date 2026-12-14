@@ -4,7 +4,7 @@
 
 > 青冥浩荡不见底，日月照耀金银台。——李白《梦游天姥吟留别》
 
-[在抖音观看成片 ↗](https://www.douyin.com/video/7718273716618038538) · [15 秒分镜提示词](prompt.txt) · [7 条生图提示词](runs/gpt-6.3-astra/image-prompts.json) · [工程源码](runs/gpt-6.3-astra/source/)
+**[↓ 下载高清原片 · 62 MiB][tianmu-video]** · [15 秒分镜提示词](prompt.txt) · [7 条生图提示词](runs/gpt-6.3-astra/image-prompts.json) · [工程源码](runs/gpt-6.3-astra/source/)
 
 分镜里有一句话决定了镜头的位置。
 
@@ -20,3 +20,5 @@
 | 模型 | 成片规格 |
 | --- | --- |
 | [GPT-6.3 Astra（Ultra）· Codex](runs/gpt-6.3-astra/README.md) | 15 秒 · 2268 × 1080 · 24 帧/秒 |
+
+[tianmu-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/tianmu-gpt-6.3-astra.mp4

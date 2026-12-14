@@ -1,6 +1,8 @@
 # 下载作品与运行工程
 
-**看视频**　点首页的海报，在抖音观看。想保存原片或自己改代码，可以在作品下方选择已发布的附件。工程包里有单独的 README，建议先解压到新目录。
+**下载视频**　点击首页的海报即可下载对应的 MP4。三部短片均为优化版。[全部视频与 SHA-256 校验清单](https://github.com/Snailclimb/xg-ai-showcase/releases/tag/films)共约 386 MiB。只需下载想看的那一部。
+
+**运行素材与完整工程包暂未发布。** 下表列出了重渲每部短片所需的文件。两版领航员号都可以直接体验。
 
 **玩 3D**　直接打开[领航员号的两个版本](cases/interactive/navigator-station/README.md)。每个 HTML 都能独立运行，不需要先构建网站。
 
@@ -17,7 +19,7 @@
 
 **已有完整工程 ZIP**　直接解压，按包内的 README 操作。图层、动画序列和声音已经放在工程需要的位置。
 
-**从 GitHub 克隆或下载源码**　先在仓库根目录用 Python 3.10 或更高版本运行对应的命令。只需取自己想改的那一部。
+**从 GitHub 克隆或下载源码**　拿到运行素材包后，在仓库根目录用 Python 3.10 或更高版本运行对应的命令。只需取自己想改的那一部。
 
 ```sh
 python3 scripts/fetch-assets.py --case kunpeng
@@ -81,7 +83,7 @@ python3 scripts/build.py --check --require-media
 python3 scripts/build.py --releases
 ```
 
-发布前逐项核对素材来源、可分享范围和隐私信息。手动把相应文件和校验清单附到同名 GitHub Release，确认能下载后，在对应条目加入 `"published": true`。执行 `python3 scripts/build.py --sync-links` 更新首页和作品页，再重新构建阅读页。撤下附件时也要移除相应标记并重新同步。
+发布前逐项核对素材来源、可分享范围和隐私信息。手动把相应文件和校验清单附到同名 GitHub Release，确认能下载后，在对应条目加入 `"published": true`。执行 `python3 scripts/build.py --sync-links` 更新首页和作品页，再重新构建阅读页。海报和文字按钮共用同一个 Markdown 引用，例如 `[kunpeng-video]`。在需要的 README 末尾保留一行 `[kunpeng-video]: URL`，同步时会用第一份已发布的原片地址替换 URL。撤下原片前先移除对应引用，再移除发布标记并重新同步。
 
 ## 生成 Pages 和离线包
 
@@ -92,9 +94,9 @@ python3 scripts/build.py --releases
 
 ## 阅读页如何找到素材
 
-视频案例在 `run.json` 中填写 `douyin_url`，互动展品在 `case.json` 中填写同一字段，还可用 `video_label` 注明对比顺序。推荐使用抖音作品页地址，如 `https://www.douyin.com/video/作品ID`。也可填写 `https://v.douyin.com/` 开头的分享短链。阅读页会显示“在抖音观看”入口，点击后在新标签页打开作品。
+页内播放器优先使用本地预览。缺少本地预览时，可以配置下方的 OSS 或 CDN。两者都没有时，点击海报即可从 GitHub Releases 下载已发布的 MP4，提示词仍可离线阅读。
 
-页内播放器优先使用本地视频。缺少本地文件时，播放器可使用下方配置的 OSS 或 CDN 地址。两者都没有时，抖音链接和文字提示词仍可使用。
+原片下载优先使用 `downloads/<案例标识>/` 下的文件，找不到时使用 `media.json` 中已发布的 `films/` 附件。互动展品可在 `case.json` 的 `video_label` 字段注明对比顺序。
 
 | 内容 | 路径示例 |
 | --- | --- |

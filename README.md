@@ -1,6 +1,6 @@
 <h1 align="center">XG AI Showcase</h1>
 
-<p align="center"><strong>AI 实测作品集</strong> · 看成片，玩 3D，读提示词和源码</p>
+<p align="center"><strong>AI 实测作品集</strong> · 下载原片，玩 3D，读提示词和源码</p>
 
 <p align="center">
   <a href="#films">看短片</a> · <a href="#interactive">互动 3D</a> · <a href="#try">换你来拍</a> · <a href="#reader">离线体验</a> · <a href="DOWNLOADS.md">成片与工程</a>
@@ -9,11 +9,11 @@
 
 ## 鲲鹏、仙界和一船星河
 
-三部短片都用 Codex 里的 **GPT-6.3 Astra** 制作。前两部各 15 秒，使用 Ultra 档。《满船清梦压星河》用 12 秒把湖上的小舟送进了银河。点击插画海报，在抖音看成片。
+三部短片都用 Codex 里的 **GPT-6.3 Astra** 制作。前两部各 15 秒，使用 Ultra 档。《满船清梦压星河》用 12 秒把湖上的小舟送进了银河。**点击海报下载 MP4 原片**，也可以在 [GitHub Releases](https://github.com/Snailclimb/xg-ai-showcase/releases/tag/films) 一次查看全部视频。
 
-[![《北冥有鱼，鲲化为鹏》插画海报，七头鲸鱼游过一只金色巨眼。点击观看成片。](docs/posters/kunpeng.svg)][kunpeng-video]
+[![《北冥有鱼，鲲化为鹏》插画海报，七头鲸鱼游过一只金色巨眼。点击下载成片。](docs/posters/kunpeng.svg)][kunpeng-video]
 
-**[▶ 看成片][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [工程源码](cases/video/kunpeng/runs/gpt-6.3-astra/source/) · [详情](cases/video/kunpeng/README.md)
+**[↓ 下载 4K 原片 · 143 MiB][kunpeng-video]** · [分镜](cases/video/kunpeng/prompt.txt) · [10 条生图提示词](cases/video/kunpeng/runs/gpt-6.3-astra/image-prompts.txt) · [工程源码](cases/video/kunpeng/runs/gpt-6.3-astra/source/) · [详情](cases/video/kunpeng/README.md)
 
 <!-- showcase:kunpeng -->
 <!-- /showcase -->
@@ -32,9 +32,9 @@
 
 ---
 
-[![《洞天石扉，訇然中开》插画海报，仙鹤飞过日月同天的云海。点击观看成片。](docs/posters/tianmu.svg)][tianmu-video]
+[![《洞天石扉，訇然中开》插画海报，仙鹤飞过日月同天的云海。点击下载成片。](docs/posters/tianmu.svg)][tianmu-video]
 
-**[▶ 看成片][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [工程源码](cases/video/tianmu/runs/gpt-6.3-astra/source/) · [详情](cases/video/tianmu/README.md)
+**[↓ 下载高清原片 · 62 MiB][tianmu-video]** · [分镜](cases/video/tianmu/prompt.txt) · [7 条生图提示词](cases/video/tianmu/runs/gpt-6.3-astra/image-prompts.json) · [工程源码](cases/video/tianmu/runs/gpt-6.3-astra/source/) · [详情](cases/video/tianmu/README.md)
 
 <!-- showcase:tianmu -->
 <!-- /showcase -->
@@ -56,9 +56,9 @@
 
 ---
 
-[![《满船清梦压星河》插画海报，白衣诗人醉卧木舟，指尖轻触水面。点击观看 12 秒成片。](docs/posters/star-river.svg)][star-river-video]
+[![《满船清梦压星河》插画海报，白衣诗人醉卧木舟，指尖轻触水面。点击下载 12 秒成片。](docs/posters/star-river.svg)][star-river-video]
 
-**[▶ 看成片 · 12 秒][star-river-video]** · [分镜](cases/video/star-river/prompt.txt) · [3 条生图提示词](cases/video/star-river/runs/gpt-6.3-astra/image-prompts.json) · [工程源码](cases/video/star-river/runs/gpt-6.3-astra/source/) · [详情](cases/video/star-river/README.md)
+**[↓ 下载 4K 原片 · 78 MiB][star-river-video]** · [分镜](cases/video/star-river/prompt.txt) · [3 条生图提示词](cases/video/star-river/runs/gpt-6.3-astra/image-prompts.json) · [工程源码](cases/video/star-river/runs/gpt-6.3-astra/source/) · [详情](cases/video/star-river/README.md)
 
 <!-- showcase:star-river -->
 <!-- /showcase -->
@@ -78,9 +78,9 @@
 
 ## 按下空格，点燃木星
 
-[![领航员号国际空间站插画海报。点击观看 GPT-6.2 Astra 与 GPT-6.3 Astra 的上下对比。](docs/posters/navigator-station.svg)][station-video]
+[![领航员号国际空间站插画海报。点击下载 GPT-6.2 Astra 与 GPT-6.3 Astra 的上下对比。](docs/posters/navigator-station.svg)][navigator-station-video]
 
-**[▶ 看对比 · 47 秒][station-video]** · [完整提示词](cases/interactive/navigator-station/prompt.txt) · [详情](cases/interactive/navigator-station/README.md)
+**[↓ 下载对比视频 · 103 MiB][navigator-station-video]** · [完整提示词](cases/interactive/navigator-station/prompt.txt) · [详情](cases/interactive/navigator-station/README.md)
 
 **同一座空间站，两代模型做出来差多少？** 视频上方是 GPT-6.2 Astra，下方是 GPT-6.3 Astra。可以从第 25 秒看起，先看两座空间站怎么拆开，再看点燃木星时的镜头。
 
@@ -129,15 +129,15 @@
 python3 scripts/build.py
 ```
 
-双击生成的 `index.html`。选“领航员号”可以直接打开两个版本，选短片可以逐段看分镜、复制生图提示词。观看抖音视频需要联网。
+双击生成的 `index.html`。选“领航员号”可以直接打开两个版本，选短片可以逐段看分镜、复制生图提示词。下载原片需要联网。
 
-**想改一处镜头？** 打开鲲鹏的 [film.metal](cases/video/kunpeng/runs/gpt-6.3-astra/source/film.metal)，看看巨鲲如何跃出水面。三部短片的源码随仓库提供，重新渲染需要另取[运行素材](DOWNLOADS.md#runtime)。两版空间站的模型、纹理和声音都由代码生成，安装依赖就能构建。
+**想改一处镜头？** 打开鲲鹏的 [film.metal](cases/video/kunpeng/runs/gpt-6.3-astra/source/film.metal)，看看巨鲲如何跃出水面。三部短片的源码随仓库提供，重新渲染需要另备[运行素材](DOWNLOADS.md#runtime)。两版空间站的模型、纹理和声音都由代码生成，安装依赖就能构建。
 
-高清原片、运行素材和带素材的完整工程会单独放在 GitHub Releases，发布后可在作品下方按需下载。
+三部原片和领航员号对比视频都可以单独下载。运行素材与完整工程包暂未发布。
 
 [分享你的作品](CONTRIBUTING.md) · [下载与运行说明](DOWNLOADS.md) · [复用说明](REUSE.md)
 
-[kunpeng-video]: https://www.douyin.com/video/7718240599542943011
-[tianmu-video]: https://www.douyin.com/video/7718273716618038538
-[star-river-video]: https://www.douyin.com/video/7718410184229408026
-[station-video]: https://www.douyin.com/video/7718309470262037795
+[kunpeng-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/kunpeng-gpt-6.3-astra.mp4
+[tianmu-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/tianmu-gpt-6.3-astra.mp4
+[star-river-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/star-river-gpt-6.3-astra.mp4
+[navigator-station-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/navigator-comparison.mp4

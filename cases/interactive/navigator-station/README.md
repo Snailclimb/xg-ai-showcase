@@ -2,7 +2,7 @@
 
 # 《流浪地球》领航员号国际空间站
 
-**[▶ 在抖音看 47 秒对比](https://www.douyin.com/video/7718309470262037795)** · [完整提示词（TXT）](prompt.txt)
+**[↓ 下载对比视频 · 103 MiB][navigator-station-video]** · [完整提示词（TXT）](prompt.txt)
 
 视频上方是 **GPT-6.2 Astra**，下方是 **GPT-6.3 Astra**。两版都把领航员号做成了能离线打开的 Three.js 互动展品。
 
@@ -35,3 +35,5 @@
 | `3` / `4` | 切换场景 / 拆解空间站 |
 | 空格 | 点燃木星 |
 | `M` / `H` | 开关声音 / 显示或隐藏界面 |
+
+[navigator-station-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/navigator-comparison.mp4

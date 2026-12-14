@@ -48,15 +48,6 @@ def parse_record(path, keys):
     return data
 
 
-def check_douyin_url(record, path):
-    if "douyin_url" not in record:
-        return
-    url = record["douyin_url"]
-    require(isinstance(url, str) and re.fullmatch(
-        r"https://(?:www\.douyin\.com/video/[0-9]+|v\.douyin\.com/[a-zA-Z0-9_-]+)/?", url
-    ), f"{path}: invalid douyin_url, use a Douyin video URL or share link")
-
-
 def public_base(url):
     url = url.strip().rstrip("/")
     if url:
@@ -184,10 +175,15 @@ def load_downloads(settings, cases, resources, selected):
                 if path in resources.files:
                     with zipfile.ZipFile(path) as archive:
                         verify_runtime(archive, files)
-            if not url and entry.get("published"):
-                url = f"https://github.com/{repo}/releases/download/{asset}"
-            if url:
-                by_id[slug].setdefault("downloads", []).append({"label": entry["label"], "url": url})
+            remote = f"https://github.com/{repo}/releases/download/{asset}" if entry.get("published") else None
+            if url or remote:
+                item = {"label": entry["label"], "url": url or remote}
+                if asset.startswith("films/") and "film" not in by_id[slug]:
+                    by_id[slug]["film"] = item
+                    if remote:
+                        item["remote"] = remote
+                else:
+                    by_id[slug].setdefault("downloads", []).append(item)
 
 
 def load_cases(resources, selected=None):
@@ -211,7 +207,6 @@ def load_cases(resources, selected=None):
         case["prompt"] = read(ROOT / case["textUrl"])
         require(case["prompt"], f"{meta}: empty prompt")
         if kind == "interactive":
-            check_douyin_url(case, meta)
             require(isinstance(case.get("video_label", ""), str), f"{meta}: invalid video_label")
             scenes = case.get("scenes", [])
             require(isinstance(scenes, list) and all(isinstance(s, str) and s.strip() for s in scenes),
@@ -240,7 +235,6 @@ def load_cases(resources, selected=None):
             r = parse_record(path, "model client date cover versions description")
             local(rd, "README.md")
             r["id"] = rd.name
-            check_douyin_url(r, path)
             r["cover"] = resources.resolve(media, r["cover"])
             for v in r["versions"]:
                 require(v.get("name"), f"{path}: unnamed version")
@@ -278,6 +272,10 @@ def render(cases, include_projects):
     if not include_projects:
         for c in data:
             c.pop("downloads", None)
+            # Preview ZIPs omit original MP4s. Keep only verified Release links.
+            film = c.pop("film", None)
+            if film and film.get("remote"):
+                c["film"] = {"label": film["label"], "url": film["remote"]}
             for r in c["runs"]:
                 for v in r["versions"]:
                     v.pop("bundle", None)
@@ -391,9 +389,19 @@ def sync_links(cases, pages_url):
         marker = f"<!-- showcase:{slug} -->"
         end = "<!-- /showcase -->"
         folder = (ROOT / case["textUrl"]).parent
-        for path in (ROOT / "README.md", folder / "README.md"):
-            body = path.read_text(encoding="utf-8")
+        film = case.get("film")
+        paths = [ROOT / "README.md", folder / "README.md", *folder.glob("runs/*/README.md")]
+        for path in paths:
+            original = body = path.read_text(encoding="utf-8")
+            ref = f"[{slug}-video]"
+            linked = f"]{ref}" in body
+            if linked:
+                require(film, f"{path}: remove {ref} links before unpublishing the film")
+                body, count = re.subn(rf"^{re.escape(ref)}: .*", f"{ref}: {film['url']}", body, flags=re.M)
+                require(count == 1, f"{path}: expected one {ref} definition")
             if marker not in body:
+                if body != original:
+                    path.write_text(body, encoding="utf-8")
                 continue
             lines = [marker]
             if case.get("demos"):
@@ -413,6 +421,8 @@ def sync_links(cases, pages_url):
                         row += " — |"
                     lines.append(row)
             links = [f"[{item['label']}]({item['url']})" for item in case.get("downloads", [])]
+            if film and not linked:
+                links.insert(0, f"[{film['label']}]({film['url']})")
             if links:
                 lines.extend(["", "**下载**　" + " · ".join(links)])
             if len(lines) > 1:
@@ -422,7 +432,7 @@ def sync_links(cases, pages_url):
             block, found, after = rest.partition(end)
             require(found and "<!-- showcase:" not in block and marker not in after, f"Bad marker: {path}")
             updated = before + "\n".join(lines) + after
-            if updated != body:
+            if updated != original:
                 path.write_text(updated, encoding="utf-8")
 
 

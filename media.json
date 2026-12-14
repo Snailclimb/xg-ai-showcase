@@ -4,22 +4,22 @@
   "pages_url": "",
   "releases": {
     "kunpeng": [
-      {"label": "4K 原片", "source": "original.mp4", "asset": "films/kunpeng-gpt-6.3-astra.mp4"},
+      {"label": "4K 原片", "source": "original.mp4", "asset": "films/kunpeng-gpt-6.3-astra.mp4", "published": true},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/kunpeng-gpt-6.3-astra.zip"},
       {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/kunpeng-gpt-6.3-astra-assets.zip"}
     ],
     "tianmu": [
-      {"label": "高清原片", "source": "original.mp4", "asset": "films/tianmu-gpt-6.3-astra.mp4"},
+      {"label": "高清原片", "source": "original.mp4", "asset": "films/tianmu-gpt-6.3-astra.mp4", "published": true},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/tianmu-gpt-6.3-astra.zip"},
       {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/tianmu-gpt-6.3-astra-assets.zip"}
     ],
     "star-river": [
-      {"label": "4K 原片", "source": "original.mp4", "asset": "films/star-river-gpt-6.3-astra.mp4"},
+      {"label": "4K 原片", "source": "original.mp4", "asset": "films/star-river-gpt-6.3-astra.mp4", "published": true},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/star-river-gpt-6.3-astra.zip"},
       {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/star-river-gpt-6.3-astra-assets.zip"}
     ],
     "navigator-station": [
-      {"label": "对比视频", "source": "comparison.mp4", "asset": "films/navigator-comparison.mp4"},
+      {"label": "对比视频", "source": "comparison.mp4", "asset": "films/navigator-comparison.mp4", "published": true},
       {"label": "6.2 工程", "source": "gpt-6.2-astra.zip", "asset": "projects/navigator-gpt-6.2-astra.zip"},
       {"label": "6.3 工程", "source": "gpt-6.3-astra.zip", "asset": "projects/navigator-gpt-6.3-astra.zip"}
     ]

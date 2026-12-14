@@ -114,7 +114,7 @@
   <text x="63" y="100" font-size="30" letter-spacing="4">题龙阳县青草湖</text>
   <text x="56" y="229" font-size="69" letter-spacing="4" font-weight="700">满船清梦压星河</text>
   <circle cx="90" cy="310" r="28" fill="#f6bf79"/>
-  <path d="M83 297L103 310L83 323Z" fill="#111e43"/>
+  <path d="M88 295h4v16l7-7 3 3-12 12-12-12 3-3 7 7ZM77 321h26v4H77Z" fill="#111e43"/>
   <text x="139" y="321" font-family="Georgia,serif" font-size="34" letter-spacing="3">00:12</text>
 </g>
 </svg>

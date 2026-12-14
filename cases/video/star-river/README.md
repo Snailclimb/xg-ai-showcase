@@ -4,9 +4,9 @@
 
 > 醉后不知天在水，满船清梦压星河。——《题龙阳县青草湖》
 
-[![白衣诗人醉卧木舟，指尖在湖面点开涟漪。点击在抖音看 12 秒成片。](../../../docs/posters/star-river.svg)](https://www.douyin.com/video/7718410184229408026)
+[![白衣诗人醉卧木舟，指尖在湖面点开涟漪。点击下载 12 秒原片。](../../../docs/posters/star-river.svg)][star-river-video]
 
-**[▶ 看成片](https://www.douyin.com/video/7718410184229408026)** · [12 秒分镜](prompt.txt) · [两行简短版](short.txt) · [3 条生图提示词](runs/gpt-6.3-astra/image-prompts.json) · [工程源码](runs/gpt-6.3-astra/source/)
+**[↓ 下载 4K 原片 · 78 MiB][star-river-video]** · [12 秒分镜](prompt.txt) · [两行简短版](short.txt) · [3 条生图提示词](runs/gpt-6.3-astra/image-prompts.json) · [工程源码](runs/gpt-6.3-astra/source/)
 
 <!-- showcase:star-river -->
 <!-- /showcase -->
@@ -29,3 +29,5 @@
 ```
 
 试试只给出这两行，看看模型会怎么从湖面过渡到星河。[分享你的版本](../../../CONTRIBUTING.md)
+
+[star-river-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/star-river-gpt-6.3-astra.mp4

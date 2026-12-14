@@ -4,7 +4,7 @@
 
 Codex · 2026 年 12 月 12 日 · 12 秒 · 3840 × 2160 · 24 帧/秒
 
-[在抖音观看成片 ↗](https://www.douyin.com/video/7718410184229408026) · [中文分镜](../../prompt.txt) · [3 条生图提示词](image-prompts.json) · [工程源码](source/)
+**[↓ 下载 4K 原片 · 78 MiB][star-river-video]** · [中文分镜](../../prompt.txt) · [3 条生图提示词](image-prompts.json) · [工程源码](source/)
 
 ## 镜头转了半圈，船头为什么还朝右？
 
@@ -19,3 +19,5 @@ Codex · 2026 年 12 月 12 日 · 12 秒 · 3840 × 2160 · 24 帧/秒
 本地优化版保留了虫鸣、风声和水声。第 3.65 秒的触水声和第一圈波纹同时出现。可以在[声音源码](source/sound/lake.cpp)里找到这段声音的合成方式。
 
 [运行素材与制作环境](../../../../../DOWNLOADS.md#star-river)
+
+[star-river-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/star-river-gpt-6.3-astra.mp4
