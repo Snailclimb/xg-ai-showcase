@@ -104,7 +104,7 @@
   <text x="63" y="100" font-size="30" letter-spacing="5">庄子 · 逍遥游</text>
   <text x="56" y="229" font-size="106" letter-spacing="8" font-weight="700">鲲化为鹏</text>
   <circle cx="90" cy="310" r="28" fill="#fac16b"/>
-  <path d="M88 295h4v16l7-7 3 3-12 12-12-12 3-3 7 7ZM77 321h26v4H77Z" fill="#082634"/>
+  <path d="M83 297L103 310L83 323Z" fill="#082634"/>
   <text x="139" y="321" font-family="Georgia,serif" font-size="34" letter-spacing="3">00:15</text>
 </g>
 </svg>

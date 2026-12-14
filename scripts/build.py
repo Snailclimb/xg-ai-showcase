@@ -179,6 +179,12 @@ def load_downloads(settings, cases, resources, selected):
             if url or remote:
                 item = {"label": entry["label"], "url": url or remote}
                 if asset.startswith("films/") and "film" not in by_id[slug]:
+                    if "preview" in entry:
+                        preview = entry["preview"]
+                        require(isinstance(preview, str) and re.fullmatch(
+                            r"https://github\.com/user-attachments/assets/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",
+                            preview), f"Invalid preview URL for {slug}")
+                        by_id[slug]["preview"] = preview
                     by_id[slug]["film"] = item
                     if remote:
                         item["remote"] = remote

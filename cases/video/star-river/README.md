@@ -4,7 +4,7 @@
 
 > 醉后不知天在水，满船清梦压星河。——《题龙阳县青草湖》
 
-[![白衣诗人醉卧木舟，指尖在湖面点开涟漪。点击下载 12 秒原片。](../../../docs/posters/star-river.svg)][star-river-video]
+https://github.com/user-attachments/assets/8121ec85-a860-43b1-b3c0-667eb0c0cf88
 
 **[↓ 下载 4K 原片 · 78 MiB][star-river-video]** · [12 秒分镜](prompt.txt) · [两行简短版](short.txt) · [3 条生图提示词](runs/gpt-6.3-astra/image-prompts.json) · [工程源码](runs/gpt-6.3-astra/source/)
 
@@ -21,13 +21,13 @@
 | --- | --- |
 | [GPT-6.3 Astra · Codex](runs/gpt-6.3-astra/README.md) | 12 秒 · 3840 × 2160 · 24 帧/秒 |
 
-## 换你来拍
+## 两行简短提示词
 
 ```text
 将中国古诗“醉后不知天在水，满船清梦压星河”
 拍摄成一段12秒的东方浪漫主义电影。
 ```
 
-试试只给出这两行，看看模型会怎么从湖面过渡到星河。[分享你的版本](../../../CONTRIBUTING.md)
+成片使用了[完整分镜](prompt.txt)，其中指定了镜头旋转 180 度。上面两行是同一题目的简短版。
 
 [star-river-video]: https://github.com/Snailclimb/xg-ai-showcase/releases/download/films/star-river-gpt-6.3-astra.mp4

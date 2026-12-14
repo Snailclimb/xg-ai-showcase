@@ -4,6 +4,8 @@
 
 > 鲲之大，不知其几千里也。——《庄子·逍遥游》
 
+https://github.com/user-attachments/assets/f44e2830-ca57-4fe4-91aa-649ccfc1d3ba
+
 **[↓ 下载 4K 原片 · 143 MiB][kunpeng-video]** · [15 秒分镜提示词](prompt.txt) · [10 条生图提示词](runs/gpt-6.3-astra/image-prompts.txt) · [工程源码](runs/gpt-6.3-astra/source/)
 
 怎么在 4 秒里拍出鲲有多大？分镜里用鲸群做了参照。

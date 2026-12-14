@@ -1,6 +1,6 @@
 # 下载作品与运行工程
 
-**下载视频**　点击首页的海报即可下载对应的 MP4。三部短片均为优化版。[全部视频与 SHA-256 校验清单](https://github.com/Snailclimb/xg-ai-showcase/releases/tag/films)共约 386 MiB。只需下载想看的那一部。
+**看视频**　点首页海报跳到对应作品，在 GitHub 内直接播放全长预览。需要原画质时，点播放器下方的下载链接。三部短片均为优化版。[全部视频与 SHA-256 校验清单](https://github.com/Snailclimb/xg-ai-showcase/releases/tag/films)共约 386 MiB。只需下载想看的那一部。
 
 **运行素材与完整工程包暂未发布。** 下表列出了重渲每部短片所需的文件。两版领航员号都可以直接体验。
 
@@ -83,7 +83,13 @@ python3 scripts/build.py --check --require-media
 python3 scripts/build.py --releases
 ```
 
-发布前逐项核对素材来源、可分享范围和隐私信息。手动把相应文件和校验清单附到同名 GitHub Release，确认能下载后，在对应条目加入 `"published": true`。执行 `python3 scripts/build.py --sync-links` 更新首页和作品页，再重新构建阅读页。海报和文字按钮共用同一个 Markdown 引用，例如 `[kunpeng-video]`。在需要的 README 末尾保留一行 `[kunpeng-video]: URL`，同步时会用第一份已发布的原片地址替换 URL。撤下原片前先移除对应引用，再移除发布标记并重新同步。
+发布前逐项核对素材来源、可分享范围和隐私信息。手动把相应文件和校验清单附到同名 GitHub Release，确认能下载后，在对应条目加入 `"published": true`。执行 `python3 scripts/build.py --sync-links` 更新首页和作品页，再重新构建阅读页。原片下载按钮使用 Markdown 引用，例如 `[kunpeng-video]`。在需要的 README 末尾保留一行 `[kunpeng-video]: URL`，同步时会用第一份已发布的原片地址替换 URL。撤下原片前先移除对应引用，再移除发布标记并重新同步。
+
+### 在 README 里直接播放
+
+用 H.264 和 AAC 导出全长 MP4 预览，每个文件控制在 10 MB 以内。在 GitHub 网页编辑器里把预览拖进 README，保留生成的 `https://github.com/user-attachments/assets/…` 地址，单独占一行，前后各空一行。保存后验证未登录也可播放。
+
+同一个地址可以用在首页和作品页。在 `media.json` 对应的原片条目中填写 `preview`，阅读器就能使用同一份预览。高清原片仍由 Releases 提供下载。不要把预览 MP4 提交进 Git。
 
 ## 生成 Pages 和离线包
 
@@ -94,7 +100,7 @@ python3 scripts/build.py --releases
 
 ## 阅读页如何找到素材
 
-页内播放器优先使用本地预览。缺少本地预览时，可以配置下方的 OSS 或 CDN。两者都没有时，点击海报即可从 GitHub Releases 下载已发布的 MP4，提示词仍可离线阅读。
+页内播放器优先使用本地预览。缺少本地预览时，可以配置下方的 OSS 或 CDN。两者都没有时，点击海报可以在线播放 GitHub 附件。提示词仍可离线阅读。
 
 原片下载优先使用 `downloads/<案例标识>/` 下的文件，找不到时使用 `media.json` 中已发布的 `films/` 附件。互动展品可在 `case.json` 的 `video_label` 字段注明对比顺序。
 

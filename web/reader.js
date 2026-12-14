@@ -88,10 +88,26 @@ function playVersion(index, first = false) {
 
 function showPoster(url) {
   screenBox.className = "poster";
-  const a = link(screenBox, "", url, true);
-  const img = add(a, "img");
+  const play = button(screenBox, "", () => {
+    screenBox.replaceChildren();
+    screenBox.className = "screening";
+    const player = add(screenBox, "video");
+    video = player;
+    player.controls = true;
+    player.playsInline = true;
+    player.setAttribute("aria-label", scene.title);
+    player.onerror = () => {
+      if (video !== player) return;
+      screenBox.className = "error";
+      screenBox.replaceChildren();
+      add(screenBox, "p", "预览暂时无法播放。请检查网络，或使用下方的原片下载链接。");
+    };
+    player.src = url;
+    player.play().catch(() => {}); // Native controls remain available if playback needs another gesture.
+  });
+  const img = add(play, "img");
   img.src = scene.poster;
-  img.alt = "下载《" + scene.title + "》MP4";
+  img.alt = "播放《" + scene.title + "》";
 }
 
 function showOutputs() {
@@ -142,8 +158,9 @@ function populatePlayer() {
     film.textContent = "";
   }
   showOutputs();
-  if (scene.poster && videoUrl && !run?.versions.some(v => v.file)) {
-    showPoster(videoUrl);
+  const preview = videoUrl?.startsWith("https:") ? scene.preview : videoUrl;
+  if (scene.poster && preview && !run?.versions.some(v => v.file)) {
+    showPoster(preview);
     get("focus").textContent = run?.description || scene.focus;
     return;
   }

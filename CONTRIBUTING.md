@@ -14,7 +14,7 @@
 
 - 在 `cases/video/tianmu/runs/my-model-01/` 下添加 `README.md` 和 `run.json`。沿用题目里的 `prompt.txt`，如果提示词不同，可以另建题目。
 - 在题目页的表格里补上作品链接和成片规格。阅读页会自动列出可切换的模型。
-- 原片由维护者按[附件说明](DOWNLOADS.md#releases)登记到 `media.json`。发布后可在首页和作品页链接对应的 MP4。
+- 原片由维护者按[附件说明](DOWNLOADS.md#releases)登记到 `media.json`。发布后可在首页和作品页链接对应的 MP4。需要内嵌播放器时，参照[全长预览说明](DOWNLOADS.md#releases)添加轻量视频附件。
 - 如需在本地播放，将封面和成片放在 `assets/tianmu/my-model-01/` 下，文件名与配置一致即可。
 
 下面是一份 `run.json` 示例，日期和内容请按实际情况填写。
@@ -57,7 +57,7 @@ python3 scripts/build.py --check
 python3 scripts/build.py
 ```
 
-双击生成的 `index.html`。没有本地媒体时，仍可阅读提示词，从 GitHub Releases 下载已发布的原片。视频、附图和工程包的本地路径以及可选的 OSS 或 CDN 配置见[媒体说明](DOWNLOADS.md)。
+双击生成的 `index.html`。没有本地媒体时，仍可阅读提示词、在线播放已发布的预览，或从 GitHub Releases 下载原片。视频、附图和工程包的本地路径以及可选的 OSS 或 CDN 配置见[媒体说明](DOWNLOADS.md)。
 
 有完整素材时，可以只打包一题。示例命令会把《洞天石扉》及其引用的本地文件打入 `dist/`，跳过其他作品。省略 `--case tianmu` 可打包全部案例。
 

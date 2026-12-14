@@ -4,22 +4,22 @@
   "pages_url": "",
   "releases": {
     "kunpeng": [
-      {"label": "4K 原片", "source": "original.mp4", "asset": "films/kunpeng-gpt-6.3-astra.mp4", "published": true},
+      {"label": "4K 原片", "source": "original.mp4", "asset": "films/kunpeng-gpt-6.3-astra.mp4", "preview": "https://github.com/user-attachments/assets/f44e2830-ca57-4fe4-91aa-649ccfc1d3ba", "published": true},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/kunpeng-gpt-6.3-astra.zip"},
       {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/kunpeng-gpt-6.3-astra-assets.zip"}
     ],
     "tianmu": [
-      {"label": "高清原片", "source": "original.mp4", "asset": "films/tianmu-gpt-6.3-astra.mp4", "published": true},
+      {"label": "高清原片", "source": "original.mp4", "asset": "films/tianmu-gpt-6.3-astra.mp4", "preview": "https://github.com/user-attachments/assets/bbae8478-e4b6-47b3-aa86-7e7320298feb", "published": true},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/tianmu-gpt-6.3-astra.zip"},
       {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/tianmu-gpt-6.3-astra-assets.zip"}
     ],
     "star-river": [
-      {"label": "4K 原片", "source": "original.mp4", "asset": "films/star-river-gpt-6.3-astra.mp4", "published": true},
+      {"label": "4K 原片", "source": "original.mp4", "asset": "films/star-river-gpt-6.3-astra.mp4", "preview": "https://github.com/user-attachments/assets/8121ec85-a860-43b1-b3c0-667eb0c0cf88", "published": true},
       {"label": "完整工程", "source": "v2.zip", "asset": "projects/star-river-gpt-6.3-astra.zip"},
       {"label": "运行素材", "run": "gpt-6.3-astra", "source": "runtime.zip", "asset": "assets/star-river-gpt-6.3-astra-assets.zip"}
     ],
     "navigator-station": [
-      {"label": "对比视频", "source": "comparison.mp4", "asset": "films/navigator-comparison.mp4", "published": true},
+      {"label": "对比视频", "source": "comparison.mp4", "asset": "films/navigator-comparison.mp4", "preview": "https://github.com/user-attachments/assets/e9df02a9-c92c-4031-bd3c-e7016c03b95c", "published": true},
       {"label": "6.2 工程", "source": "gpt-6.2-astra.zip", "asset": "projects/navigator-gpt-6.2-astra.zip"},
       {"label": "6.3 工程", "source": "gpt-6.3-astra.zip", "asset": "projects/navigator-gpt-6.3-astra.zip"}
     ]

@@ -2,6 +2,8 @@
 
 # 《流浪地球》领航员号国际空间站
 
+https://github.com/user-attachments/assets/e9df02a9-c92c-4031-bd3c-e7016c03b95c
+
 **[↓ 下载对比视频 · 103 MiB][navigator-station-video]** · [完整提示词（TXT）](prompt.txt)
 
 视频上方是 **GPT-6.2 Astra**，下方是 **GPT-6.3 Astra**。两版都把领航员号做成了能离线打开的 Three.js 互动展品。
